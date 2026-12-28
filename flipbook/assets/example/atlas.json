@@ -1,0 +1,590 @@
+{
+  "meta": {
+    "key": "clock_walk",
+    "kind": "country",
+    "en": "The United Kingdom",
+    "zh": "英国",
+    "level": "小学英语 A1–A2",
+    "voice": "en-GB",
+    "credits": "插画由 AI 绘制，英文音频由 Kokoro 合成。",
+    "sources": [
+      [
+        "UK Parliament · Big Ben",
+        "https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/"
+      ]
+    ]
+  },
+  "pages": {
+    "home": {
+      "en": "The United Kingdom",
+      "zh": "英国",
+      "ex": "The UK is made up of England, Scotland, Wales and Northern Ireland.",
+      "cn": "英国由英格兰、苏格兰、威尔士和北爱尔兰组成。",
+      "short": "UK",
+      "art": "Westminster from the Thames. Place the clock tower in the central right area. A boat by the embankment, a bus on the bridge and trees.",
+      "focus": [
+        62,
+        36
+      ],
+      "spots": [
+        {
+          "id": "tower",
+          "x": 62,
+          "y": 36,
+          "rx": 6,
+          "ry": 32,
+          "to": "tower",
+          "label": [
+            43,
+            21
+          ]
+        },
+        {
+          "id": "boat",
+          "x": 91,
+          "y": 80,
+          "rx": 5,
+          "ry": 5,
+          "label": [
+            83,
+            92
+          ]
+        },
+        {
+          "id": "bus",
+          "x": 62.5,
+          "y": 88,
+          "rx": 4,
+          "ry": 5,
+          "label": [
+            49,
+            72
+          ]
+        },
+        {
+          "id": "tree",
+          "x": 91,
+          "y": 54,
+          "rx": 3,
+          "ry": 4
+        }
+      ],
+      "motion": [
+        {
+          "type": "people",
+          "at": [
+            75,
+            73
+          ],
+          "end": [
+            97,
+            57
+          ],
+          "size": 0.72,
+          "count": 6
+        },
+        {
+          "type": "birds",
+          "at": [
+            42,
+            20
+          ],
+          "end": [
+            91,
+            7
+          ],
+          "size": 0.9,
+          "count": 5
+        },
+        {
+          "type": "ripples",
+          "at": [
+            79,
+            81
+          ],
+          "end": [
+            98,
+            90
+          ]
+        },
+        {
+          "type": "clock",
+          "at": [
+            61.5,
+            36
+          ],
+          "size": 0.74,
+          "ratio": 0.77,
+          "tilt": 0.22
+        }
+      ]
+    },
+    "tower": {
+      "en": "Inside Big Ben",
+      "zh": "大本钟",
+      "ex": "Big Ben is the great bell inside Elizabeth Tower. Can you find it above the clock?",
+      "cn": "大本钟是伊丽莎白塔里的大钟。你能在钟面上方找到它吗？",
+      "short": "Big Ben",
+      "art": "Cutaway of Elizabeth Tower with one large clock face, the bell above, gears below and spiral stairs.",
+      "focus": [
+        54,
+        59
+      ],
+      "spots": [
+        {
+          "id": "bell",
+          "x": 72.2,
+          "y": 35,
+          "rx": 6,
+          "ry": 9,
+          "to": "bell",
+          "label": [
+            43,
+            23
+          ]
+        },
+        {
+          "id": "gears",
+          "x": 71.7,
+          "y": 65,
+          "rx": 6,
+          "ry": 9,
+          "to": "works",
+          "label": [
+            83,
+            91
+          ]
+        },
+        {
+          "id": "face",
+          "x": 53.5,
+          "y": 59,
+          "rx": 6.5,
+          "ry": 15
+        },
+        {
+          "id": "stairs",
+          "x": 87,
+          "y": 57,
+          "rx": 4,
+          "ry": 22
+        }
+      ],
+      "motion": [
+        {
+          "type": "gear",
+          "at": [
+            71.7,
+            64.5
+          ],
+          "size": 1.08,
+          "count": 34,
+          "ratio": 0.72,
+          "back": "#786650"
+        },
+        {
+          "type": "people",
+          "at": [
+            66,
+            48
+          ],
+          "end": [
+            81,
+            43
+          ],
+          "size": 0.82,
+          "count": 2
+        },
+        {
+          "type": "clock",
+          "at": [
+            53.6,
+            59.1
+          ],
+          "size": 3.36,
+          "ratio": 0.64,
+          "tilt": 0.22
+        },
+        {
+          "type": "ripples",
+          "at": [
+            91,
+            85
+          ],
+          "end": [
+            99,
+            91
+          ]
+        }
+      ]
+    },
+    "bell": {
+      "en": "The Great Bell",
+      "zh": "大钟",
+      "ex": "Big Ben weighs thirteen point seven tonnes. A hammer strikes it from the outside.",
+      "cn": "大本钟重 13.7 吨。报时的时候，钟锤从外侧敲响它。",
+      "short": "Great Bell",
+      "art": "Inside the belfry. Large bell with separate hammer at right, beams, window light, space for two visitors.",
+      "focus": [
+        72,
+        56
+      ],
+      "spots": [
+        {
+          "id": "bell",
+          "x": 72,
+          "y": 56,
+          "rx": 10,
+          "ry": 16,
+          "to": "foundry",
+          "label": [
+            42,
+            25
+          ]
+        },
+        {
+          "id": "hammer",
+          "x": 82,
+          "y": 69,
+          "rx": 4,
+          "ry": 5,
+          "to": "works",
+          "label": [
+            81,
+            87
+          ]
+        },
+        {
+          "id": "beam",
+          "x": 69,
+          "y": 30,
+          "rx": 12,
+          "ry": 4
+        },
+        {
+          "id": "window",
+          "x": 55,
+          "y": 18,
+          "rx": 5,
+          "ry": 10
+        }
+      ],
+      "motion": [
+        {
+          "type": "people",
+          "at": [
+            45,
+            75
+          ],
+          "end": [
+            69,
+            89
+          ],
+          "size": 2.5,
+          "count": 2
+        },
+        {
+          "type": "motes",
+          "at": [
+            64,
+            16
+          ],
+          "end": [
+            79,
+            69
+          ]
+        }
+      ]
+    },
+    "foundry": {
+      "en": "The Bell Foundry",
+      "zh": "铸钟厂",
+      "ex": "See the glowing metal? It flows into a mould to make a bell.",
+      "cn": "看见发亮的金属液了吗？它流进铸模里，冷却后就成了钟。",
+      "short": "Bell Foundry",
+      "art": "Bell foundry. A finished bell, a mould, an illuminated furnace, a chimney.",
+      "focus": [
+        72,
+        76
+      ],
+      "spots": [
+        {
+          "id": "bell",
+          "x": 72,
+          "y": 76,
+          "rx": 8,
+          "ry": 16,
+          "to": "tower",
+          "label": [
+            54,
+            90
+          ]
+        },
+        {
+          "id": "mould",
+          "x": 57,
+          "y": 71,
+          "rx": 6,
+          "ry": 9,
+          "label": [
+            40,
+            35
+          ]
+        },
+        {
+          "id": "furnace",
+          "x": 89,
+          "y": 58,
+          "rx": 5,
+          "ry": 9,
+          "label": [
+            82,
+            22
+          ]
+        },
+        {
+          "id": "chimney",
+          "x": 91,
+          "y": 15,
+          "rx": 2.5,
+          "ry": 9
+        }
+      ],
+      "motion": [
+        {
+          "type": "light",
+          "at": [
+            88.6,
+            56
+          ],
+          "size": 2.2
+        },
+        {
+          "type": "steam",
+          "at": [
+            57,
+            64
+          ],
+          "size": 0.55
+        },
+        {
+          "type": "light",
+          "at": [
+            56.8,
+            64
+          ],
+          "size": 1.1
+        }
+      ]
+    },
+    "works": {
+      "en": "The Clock Room",
+      "zh": "机芯室",
+      "ex": "An old penny on the pendulum can make the clock run a little faster.",
+      "cn": "在钟摆上加一枚旧便士硬币，能让钟走得稍快一点。",
+      "short": "Clock Room",
+      "art": "Clock room. Brass gears in an iron frame and a pendulum partly below the floor. High window.",
+      "focus": [
+        61,
+        54
+      ],
+      "spots": [
+        {
+          "id": "gears",
+          "x": 61,
+          "y": 54,
+          "rx": 7,
+          "ry": 11,
+          "to": "tower",
+          "label": [
+            40,
+            32
+          ]
+        },
+        {
+          "id": "pendulum",
+          "x": 52,
+          "y": 83,
+          "rx": 3.2,
+          "ry": 6,
+          "label": [
+            41,
+            80
+          ]
+        },
+        {
+          "id": "frame",
+          "x": 76,
+          "y": 72,
+          "rx": 3,
+          "ry": 12,
+          "to": "foundry"
+        },
+        {
+          "id": "window",
+          "x": 75,
+          "y": 14,
+          "rx": 6,
+          "ry": 11
+        }
+      ],
+      "motion": [
+        {
+          "type": "gear",
+          "at": [
+            60.5,
+            55.6
+          ],
+          "size": 2.2,
+          "count": 48,
+          "ratio": 0.72,
+          "back": "#786650"
+        },
+        {
+          "type": "gear",
+          "at": [
+            45.3,
+            20.6
+          ],
+          "size": 0.61,
+          "count": 18,
+          "ratio": 0.72,
+          "back": "#786650"
+        },
+        {
+          "type": "motes",
+          "at": [
+            62,
+            16
+          ],
+          "end": [
+            81,
+            55
+          ]
+        }
+      ]
+    }
+  },
+  "words": {
+    "tower": {
+      "en": "clock tower",
+      "zh": "钟楼",
+      "ipa": "ˈklɒk ˌtaʊə",
+      "ex": "Look up at the clock tower.",
+      "cn": "抬头看看钟楼。"
+    },
+    "boat": {
+      "en": "boat",
+      "zh": "小船",
+      "ipa": "bəʊt",
+      "ex": "Can you see the boat on the water?",
+      "cn": "你能看见水面上的船吗？"
+    },
+    "bus": {
+      "en": "double-decker bus",
+      "zh": "双层巴士",
+      "ipa": "ˌdʌbl ˈdekə bʌs",
+      "ex": "A red double-decker bus crosses the bridge.",
+      "cn": "一辆红色双层巴士开过大桥。"
+    },
+    "tree": {
+      "en": "tree",
+      "zh": "树",
+      "ipa": "triː",
+      "ex": "Let’s meet under the tree.",
+      "cn": "我们在树下见吧。"
+    },
+    "bell": {
+      "en": "bell",
+      "zh": "钟",
+      "ipa": "bel",
+      "ex": "Can you hear the bell ring?",
+      "cn": "你听见钟声了吗？"
+    },
+    "gears": {
+      "en": "gears",
+      "zh": "齿轮",
+      "ipa": "ɡɪəz",
+      "ex": "The gears turn together.",
+      "cn": "这些齿轮一起转动。"
+    },
+    "face": {
+      "en": "clock face",
+      "zh": "钟面",
+      "ipa": "ˈklɒk feɪs",
+      "ex": "Look at the numbers on the clock face.",
+      "cn": "看看钟面上的数字。"
+    },
+    "stairs": {
+      "en": "stairs",
+      "zh": "楼梯",
+      "ipa": "steəz",
+      "ex": "Let’s go up the stairs.",
+      "cn": "我们走楼梯上去吧。"
+    },
+    "hammer": {
+      "en": "hammer",
+      "zh": "钟锤",
+      "ipa": "ˈhæmə",
+      "ex": "The hammer strikes the bell.",
+      "cn": "钟锤敲响了大钟。"
+    },
+    "beam": {
+      "en": "beam",
+      "zh": "横梁",
+      "ipa": "biːm",
+      "ex": "The bell hangs from a beam.",
+      "cn": "钟悬挂在一根横梁上。"
+    },
+    "window": {
+      "en": "window",
+      "zh": "窗户",
+      "ipa": "ˈwɪndəʊ",
+      "ex": "Look out of the window.",
+      "cn": "往窗外看。"
+    },
+    "mould": {
+      "en": "mould",
+      "zh": "铸模",
+      "ipa": "məʊld",
+      "ex": "Hot metal flows into the mould.",
+      "cn": "高温金属液流进铸模。"
+    },
+    "furnace": {
+      "en": "furnace",
+      "zh": "熔炉",
+      "ipa": "ˈfɜːnɪs",
+      "ex": "The furnace is very hot.",
+      "cn": "熔炉温度很高。"
+    },
+    "chimney": {
+      "en": "chimney",
+      "zh": "烟囱",
+      "ipa": "ˈtʃɪmni",
+      "ex": "The chimney reaches above the roof.",
+      "cn": "烟囱高出屋顶。"
+    },
+    "pendulum": {
+      "en": "pendulum",
+      "zh": "钟摆",
+      "ipa": "ˈpendjələm",
+      "ex": "The pendulum swings from side to side.",
+      "cn": "钟摆左右摆动。"
+    },
+    "frame": {
+      "en": "frame",
+      "zh": "支架",
+      "ipa": "freɪm",
+      "ex": "The frame holds the wheels in place.",
+      "cn": "支架把轮子固定住。"
+    }
+  },
+  "tour": [
+    "home",
+    "tower",
+    "bell",
+    "foundry",
+    "tower",
+    "works"
+  ]
+}
