@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>互动探索图鉴</title><meta name="description" content="走进画中地点，点读英文，沿着画里的线索继续探索。"><meta name="theme-color" content="#f4f1e8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%23262823' stroke-width='2' fill='%23faf6eb'/%3E%3Cpath d='M23 6 19 19 9 26 13 13Z' fill='%23b25339'/%3E%3C/svg%3E"><style>@font-face{font-family:Fraunces;src:url(../fraunces.ttf) format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html{--paper:#f5f2eb;--ink:#25241f;--dim:#64635d;--rust:#99412d;--line:#8f8e83;--t:Fraunces,Georgia,serif;--u:"Avenir Next",Avenir,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-family:var(--u);background:#eae7df}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#faf8f0,#ece8dc)}h1,h2,h3,p{margin:0}small{color:var(--dim);font-weight:400;font-size:.8em}button,input{font:inherit;padding:0;color:inherit;background:none;border:none;outline-offset:3px;min-width:0}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45em;line-height:1.2;transition:color .18s,background-color .18s,transform .2s,box-shadow .18s;touch-action:manipulation}button:disabled{color:#bab6ae;cursor:auto}button:hover:not(:disabled){color:var(--rust)}button:focus-visible{outline:2px solid var(--rust)}button:active:not(:disabled){scale:.97}svg{vertical-align:middle}.ico{width:1.24em;height:1.24em;flex:none}.sq{width:2.25em;height:2.25em;border-radius:50%}.sq:hover:not(:disabled),.sq.active{background:#342a1b11}.sq.active,.active{color:var(--rust)}.speaking{color:#ac422c!important;animation:say .82s ease-in-out alternate infinite}@keyframes say{to{opacity:.48}}[hidden]{display:none!important}
+#atlas{container-type:inline-size;width:min(100%,157svh);background:var(--paper);isolation:isolate;position:relative;overflow:hidden;border:1.6px solid var(--ink);border-radius:clamp(15px,2.1vw,32px);box-shadow:0 10px 40px #4a382810}
+header,#nav,#tools,#crumb,#omnibox{display:flex;align-items:center}header{position:relative;z-index:25;padding:1.12cqw 1.6cqw;gap:1.4cqw;background:#fcfbf7;border-bottom:1px solid #7d796b66;font-size:clamp(12px,1.18cqw,22px)}#nav,#tools{gap:.54cqw}#nav .sq{border:1px solid #cbc9bf;width:2.15em;height:2.15em}#nav .sq .ico{width:1.06em;height:1.06em}#omnibox{flex:1;gap:.9em;height:3.7cqw;min-height:39px;border:1.6px solid var(--ink);border-radius:999px;padding:.24em .28em .24em 1.05em;background:#fffefb;min-width:0}#crumb{gap:.75em;white-space:nowrap;overflow:hidden;flex-shrink:0;max-width:78%;font-size:1.01em}#crumb em{font-style:normal;color:#aca99d}#crumb button{font-weight:450;color:#595853;flex:none}#crumb .here{font-weight:650;color:#161611}#crumb button:hover{color:var(--rust)}#search{outline:none;line-height:1.5;flex:1;font-size:.88em;border-left:1px solid #cbc8bc;padding-left:1em;border-radius:0}#search::placeholder{color:#807e76}#go{flex:none;color:white;background:#24241f;border-radius:50%;aspect-ratio:1;height:100%}#go:hover{background:var(--rust);color:white}#tools button:first-child{gap:.45em;padding:0 .3em;height:2.25em;font-size:.89em;white-space:nowrap}
+#page{position:relative;aspect-ratio:1672/941}.paper{width:100%;height:100%;position:relative;font-size:1.27cqw;line-height:1.4;isolation:isolate}.paper[data-place=home]{--rust:#963e2d}#illustration,#drawing,#drawing>img,#pins,#wires{position:absolute;inset:0;width:100%;height:100%}#drawing img{display:block;user-select:none;-webkit-user-drag:none}#illustration{cursor:zoom-in;user-select:none;overflow:hidden}#pins{pointer-events:none;z-index:2}#pins button{pointer-events:auto}#title,#side{position:absolute;z-index:3;left:2.65%}#title{top:4.35%;display:flex;align-items:center;gap:.8em;max-width:47%;width:max-content;pointer-events:none}#title button{pointer-events:auto}h1,h2,h3{font-family:var(--t);font-variation-settings:'opsz' 52,'SOFT' 14,'WONK' 0;font-weight:530;line-height:1.07;letter-spacing:-.03em}h1{font-size:3.25cqw;text-wrap:balance}#title .sound{border:1px solid #9f9a88;width:2.25cqw;height:2.25cqw}#title .sound svg{width:1.22cqw;height:1.22cqw}
+#side{top:15.4%;bottom:4.5%;width:24.5%;display:flex;flex-direction:column;justify-content:space-between;gap:.65cqw;font-size:1.14cqw;line-height:1.35;pointer-events:none}#side>*{pointer-events:auto}.paper[data-place=home] #side{width:26.3%;top:16.4%;bottom:6%}#side h2{border-bottom:1px solid var(--line);padding-bottom:.4cqw;display:flex;align-items:center;justify-content:space-between;margin-bottom:.55cqw;line-height:1.22;font-size:1.66cqw;letter-spacing:-.02em}.more,.more small{font:500 .94cqw var(--u);letter-spacing:0;color:#544f45;gap:.1em}.more svg{width:1em}.geocol{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:1cqw}.map{width:100%;border:1px solid #827e74;border-radius:3px;cursor:pointer}.map path[data-action]:hover{filter:brightness(.87)}.countrylist{display:grid;gap:.1em}.geoLink{text-align:left;justify-content:start;min-height:3.27cqw;font-size:1.15cqw;white-space:nowrap;font-weight:550}.geoLink small{display:block;margin-top:.16em;font-size:.8em}.geoLink u{width:.77em;height:.77em;border-radius:50%;border:1px solid #524f443d;flex:none}.geoLink svg,.related svg{margin-left:auto;width:.9em;height:.9em}
+.wrow,.related button{display:flex;width:100%;text-align:left;justify-content:flex-start;font-weight:510}.wrow{gap:.7em;min-height:3.38cqw;font-size:1.18cqw}.paper[data-place=home] .wrow{min-height:4.1cqw;font-size:1.3cqw}.wrow small,.related small{margin-left:auto}.wrow .audio{width:1em;color:#59574e}.wrow small{margin-right:.6em}.wrow .pict,.thumb{width:2.67cqw;height:2.67cqw;flex:none}.pict{width:3cqw;height:3cqw}.thumb{display:inline-block;border-radius:50%;border:1px solid #81786377}.wrow:hover .pict,.geoLink:hover u,.wrow:hover .thumb{transform:scale(1.12)}.pict,.thumb,.geoLink u{transition:transform .2s}.listen,.openObj{width:100%;min-height:3.7cqw;font-size:1.2cqw;justify-content:flex-start;border:1.15px solid #39382d;border-radius:6px;padding:0 .92em;gap:.7em;font-weight:540;background:#fffdf947}.listen small{font-size:.82em}.listen svg:last-child,.openObj svg:last-child{margin-left:auto}.listen:hover,.openObj:hover{background:#fffdf9}.story p,.example p{font-size:1.27cqw;line-height:1.35;font-weight:480;margin-bottom:.5em;color:#24241f}.story div,.example{font-size:1.04cqw;color:#535149;line-height:1.6;text-wrap:pretty}.sound{width:1.68em;height:1.68em;vertical-align:middle}.sound svg{width:1em;height:1em}.story .sound,.example .sound{height:1.18em;width:1.18em}.related button{min-height:2.45cqw;gap:1em}.related button svg{margin-left:0}.related button:before{content:"";width:5px;height:5px;display:inline-block;background:#93816a;border-radius:50%}.related button:hover span,.wrow:hover span:not(.thumb){text-decoration:underline;text-underline-offset:.22em}
+#vlist{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}#vlist h2,.practice h2{margin-bottom:.75em}#side h2 .sq{font-size:.74em;width:1.6em;height:1.6em}#vlist .wrow{height:3.87cqw;font-size:1.15cqw;border-bottom:1px solid #40352618}.timeBlock>div,.archive button{display:flex;align-items:center;gap:.7em}.timeBlock>div{background:#fbfaf5b3;border-block:1px solid #c8c7b6;margin:.6em 0;justify-content:space-between;padding:.4em}.timeBlock small{font-size:.97cqw}.timeBlock #timeText{font-weight:600}.archive button,.backlink{min-height:2.52cqw;gap:.8em}.backlink{align-self:flex-start}.backlink .ico{width:1em}.archive button:hover{color:var(--rust)}.archive button:after{content:"";width:4em;height:1.1em;clip-path:polygon(0 48%,5% 40%,10% 66%,20% 0,28% 80%,36% 21%,47% 55%,59% 0,68% 66%,80% 38%,95% 80%,100% 30%,100% 90%,85% 75%,75% 100%,50% 75%,30% 95%,12% 62%,0 75%);background:repeating-linear-gradient(90deg,#535444 0 1px,transparent 1px 3px)}
+#wires{pointer-events:none;z-index:1;overflow:visible}#wires path{fill:none;stroke:#393733;stroke-width:.88;filter:drop-shadow(0 0 .75px white)}#wires circle{fill:#342e25;stroke:#fffdf5;stroke-width:1.05}#wires .lit path{stroke:var(--rust);stroke-width:1.7}#wires .lit circle{fill:var(--rust);r:5px}.area,.anno,.dialWord{position:absolute;transform:translate(-50%,-50%);cursor:pointer}.area{min-width:2.1cqw;min-height:2.1cqw;border-radius:38%;outline-offset:0}.area.marked{box-shadow:0 0 0 2px #94533997,0 0 0 5px #ffffffe3;background:#fff6cc29}.area.marked{animation:glow 1s ease-out;box-shadow:0 0 0 2px #a04326,0 0 0 5px #fff,0 0 0 200cqw rgba(23,26,24,.13)}@keyframes glow{from{outline:9px solid #fff}to{outline:1px solid transparent}}.area b,.dialWord b{width:1.19cqw;height:1.19cqw;border-radius:50%;background:#fffcf4e8;box-shadow:0 0 0 1px #403e34b3,0 1px 3px #0002;display:grid;place-items:center;pointer-events:none;flex:none}.area b:after,.dialWord b:after{content:"";width:.52cqw;height:.52cqw;background:#874432;border-radius:50%}.area.lit b,.area:hover b,.dialWord:hover b,.marked b,.helping b{scale:1.46}.area span{background:#25241fee;position:absolute;color:white;padding:.46em .75em;border-radius:4px;bottom:calc(50% + 1.35cqw);font-size:1.05cqw;white-space:nowrap;pointer-events:none;opacity:0}.area:hover span,.area:focus-visible span{opacity:1}.area[style*="left:9"][style*="%;"] span{right:0}.area[style*="top:5%"] span,.area[style*="top:4.6%"] span{bottom:auto;top:calc(50% + 1.6cqw)}.anno{font-size:1.15cqw;padding:.38em .66em .35em;border:1px solid #4a463d;color:#25241c;line-height:1.2;border-radius:4px;background:#fcfaf3f7;flex-direction:column;gap:.12em;box-shadow:0 1px 1px #53391619;min-width:5cqw;white-space:nowrap}.anno span{display:flex;align-items:center;gap:.32em;font-weight:580}.anno svg{width:.88em;height:.88em}.anno small{font-size:.77em;letter-spacing:.035em}.anno.lit{transform:translate(-50%,calc(-50% - 2px));background:#fffdf8;box-shadow:0 3px 10px #66492024}.anno.intro{font-size:1.52cqw;box-shadow:none;border:none;border-radius:0;border-bottom:1px solid #484738;align-items:start;padding:0 1em .35em 0;background:var(--paper);transform:translate(-50%,-100%)}.intro span{font-family:var(--t);font-weight:530}.intro small{font-size:.64em}.paper[data-mode=word] .anno{font-size:1.04cqw}.paper[data-mode=quiz] .area b,.paper[data-mode=quiz] .dialWord{width:2.3cqw;height:2.3cqw;border:2px solid white;box-shadow:0 0 0 1.2px #26241f;background:#fdf9ecee}.area.wrong b,.dialWord.wrong{background:#ee9a85!important}.area.helping b,.dialWord.helping{background:#f0c75b!important}.area.marked b,.dialWord.marked{background:#9ecfa4!important}
+
+.lexBack,.lexNext,.entry{display:flex;align-items:center;justify-content:space-between}.lexBack{margin-bottom:.75em}.saved .star{fill:#e3b657;stroke:#694a20}.photo{display:block;border:1px solid #838275;border-radius:5px;width:100%;aspect-ratio:1.78;margin-bottom:1.2cqw}h3{font-size:2.22cqw}.phon{margin-top:.3em;font-family:Arial,sans-serif;font-size:1.18cqw;color:#68675d}.phon span{margin-left:.7em;color:#24241f}.example{margin:1.1em 0;padding-top:1em;border-top:1px solid #a3a097}.entry button{font-size:1.6cqw}.lexNext{margin-top:1em;justify-content:center;gap:1.5em}.lexNext .sq,.repeat{border:1px solid #9e9b92}.lexNext span{font-size:.98em}.practice p,.step,.exampleAudio,.repeat{margin:1em 0}.practice .step{font-size:1.3em}.repeat{padding:.9em 1.2em;border-radius:4px}.hint,.exampleAudio{display:flex}.hint{font-size:1em;color:#765032}
+#popup{position:absolute;z-index:24;inset:0;background:#221d132d;display:flex;align-items:flex-start;justify-content:center;padding-top:max(6.4cqw,54px);backdrop-filter:blur(4px)}.menu{display:flex;flex-direction:column;background:#faf8f1;border:1px solid #393328;width:min(76%,1000px);max-height:94%;border-radius:12px;box-shadow:0 15px 55px #2114001e;overflow:hidden;font-size:clamp(13px,1.17cqw,20px)}#menuHead{display:flex;align-items:center;padding:.85em 1.4em;gap:1em;border-bottom:1px solid #b8b3a5}#menuHead h2{margin-right:auto;font-size:1.55em}.tab{padding:.55em .18em;font-size:.88em}.tab.sel{font-weight:bold;border-bottom:2px solid}#results{display:grid;grid-template-columns:1fr 1fr;overflow:auto;padding:.35em 1.3em 1em;gap:0 2em}.item{padding:.76em 0;text-align:left;justify-content:flex-start;gap:.82em;border-bottom:1px solid #322a1b20}.item span{font-weight:550}.item small{display:block;margin-top:.32em}.item svg{margin-left:auto;width:1em}.stamp{width:4.2em;height:3.4em;background-size:155%;background-position:92% center;border-radius:4px;border:1px solid #b5ad9d;flex:none}.empty,.sources{padding:1.5em 0;grid-column:1/-1}.sources{line-height:1.6;font-size:.96em}.sources a{display:inline-block;margin:.4em 1.5em .4em 0;color:#4a574a}.sources p{margin-bottom:1em}#notice{position:fixed;z-index:55;bottom:4%;left:50%;transform:translate(-50%,15px);pointer-events:none;opacity:0;background:#23241d;color:white;border-radius:6px;padding:10px 16px;font:14px var(--u);transition:.2s}#notice.on{opacity:1;transform:translate(-50%,0)}
+@media(max-aspect-ratio: 1.6){#atlas{border:0;border-radius:0;width:100%}}
+@media(min-width:741px) and (max-aspect-ratio:1.42){#page{aspect-ratio:1.55}#side{font-size:1.36cqw}#side h2{font-size:1.94cqw}.wrow,.paper[data-place=home] .wrow,.geoLink{font-size:1.36cqw}.geoLink{min-height:3.56cqw}.wrow{min-height:4cqw}.story p{font-size:1.46cqw}.story div,.example{font-size:1.2cqw}.listen{min-height:4.3cqw}.anno{font-size:1.34cqw}.story .sound{width:1.2em}#title{top:4%}h1{font-size:3.6cqw}.map{height:auto}.related button{min-height:2.9cqw}.paper[data-place=home] #side{width:27%}header{padding:1.7cqw 2cqw;font-size:1.51cqw}#omnibox{height:4.6cqw}}
+@media(max-width:740px) and (orientation:portrait),(max-width:590px){body{display:block}#atlas{border-radius:0;width:100%;min-height:100svh;box-shadow:none;border:0}header{gap:1.2cqw;padding:10px 8px;font-size:14px;position:sticky;top:0}#nav{gap:.5cqw}#nav .sq{border:none;width:7cqw}#tools{gap:0}#tools .sq,#tools button:first-child{width:8cqw;font-size:15px;padding:0}#tools span,#tools [data-action=full],#crumb :not(.here){display:none}#omnibox{min-height:36px;padding-left:8px;gap:4px;border-width:1px}#crumb{font-size:12px;max-width:calc(100% - 36px);overflow:hidden}#crumb .here{overflow:hidden;text-overflow:ellipsis;flex:1;display:block}#search{padding:0;border:0}#search::placeholder{color:transparent}#omnibox.typing{position:absolute;inset:10px 12px;z-index:4;height:38px}#omnibox.typing #crumb{display:none}#omnibox.typing #search::placeholder{color:#777}
+#page{aspect-ratio:auto}.paper{display:flex;flex-direction:column;font-size:15px;height:auto}
+#title,#illustration,#side,.paper[data-place=home] #side{position:relative;inset:auto;max-width:none;width:100%}#title{padding:5cqw 5cqw 2cqw;gap:.6em}h1{font-size:7cqw}#title .sound{width:28px;height:28px}#title .sound svg{width:16px;height:16px}#illustration{order:2;height:78cqw}#drawing,#pins,#wires{width:137%;left:-37%;height:100%}#side,.paper[data-place=home] #side{order:3;padding:4.7cqw 5cqw 6cqw;gap:22px;font-size:16px}#side h2{font-size:22px;padding-bottom:7px;margin-bottom:8px}.map{max-height:48cqw}.geocol{gap:4cqw}.geoLink{min-height:45px;font-size:14px}.wrow,.paper[data-place=home] .wrow,#vlist .wrow{font-size:16px;min-height:47px}.related button{min-height:37px}.wrow .pict,.thumb{width:34px;height:34px}.more,.timeBlock small{font-size:13px}.listen,.openObj{min-height:45px;font-size:16px}.story p,.example p,.phon{font-size:17px}.story div,.example{font-size:14px}.entry button{font-size:22px}h3{font-size:27px}.anno,.paper[data-mode=word] .anno{font-size:2.48cqw;gap:1px;padding:.33em .4em}.anno.intro{font-size:3.4cqw}.area{min-width:6cqw;min-height:6cqw}.area b,.dialWord b{height:2.5cqw;width:2.5cqw}.area b:after,.dialWord b:after{height:1.1cqw;width:1.1cqw}.area span{display:none}.paper[data-mode=quiz] .area b,.paper[data-mode=quiz] .dialWord{width:5cqw;height:5cqw}.dialWord{font-size:2.5cqw}.menu{width:96%;max-height:78svh}#menuHead{padding:.7em;gap:.6em}#menuHead h2{font-size:1.24em}#popup{position:fixed;top:59px;z-index:21;padding-top:0}#results{grid-template-columns:1fr}.archive button,.backlink{min-height:44px}.photo{width:60%;margin:auto auto 10px}.practice .step,.practice .repeat{margin:.25em 1em 0 0;display:inline-flex}.practice p{margin:.4em 0}.paper[data-mode=word] .anno small{display:none}#vlist{overflow:visible}.lexBack{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+.forming{position:absolute;inset:0;background:#faf8f036;pointer-events:none;z-index:17;display:grid;place-items:center}.forming div{background:#fcfaf2;padding:1em 2em;text-align:center;box-shadow:0 2px 42px #312c2020;border:1px solid #71695a;border-radius:8px}.forming small{display:inline-block;margin-top:.4em} #tools button[data-action=live]{font-size:.87em;white-space:nowrap}
+.moving,.prior>img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.moving{display:block}
+#tools .tour,#tools button[data-action=vocab]{white-space:nowrap;gap:.39em;height:2.3em;font-size:.91em;padding:0 .35em}
+#tools .tour.going{color:#893626}
+#tools .tour .ico{width:1.36em;height:1.36em}
+#paper[data-mode=explore] .area:not(:focus-visible):not(.lit):not(.cue) b{opacity:0}
+.area b{transition:opacity .22s,scale .3s}
+.area.cue:after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;width:2.7cqw;aspect-ratio:1;background:#fff8dd45;box-shadow:inset 0 0 0 2px #fffdf5,0 0 0 1px #514831,0 0 .5cqw #342a1749;animation:target .92s both}
+@keyframes target{0%{opacity:0;transform:translate(-50%,-50%) scale(1.55)}45%{opacity:1;transform:translate(-50%,-50%) scale(.7)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.1)}}
+#flight .prior,.moving{backface-visibility:hidden}
+#page{overflow:hidden}
+@media(max-width:970px){#tools{gap:.22em}#tools button span{display:none}#tools button[data-action=vocab],#tools button.tour{font-size:1em;padding:.4em}#crumb{max-width:66%}}
+@media(max-width:740px) and (orientation:portrait),(max-width:590px){#tools button.tour,#tools button[data-action=vocab],#tools .sq{padding:0;width:6.9cqw}#tools{gap:0}#tools .ambience{display:flex}#tools button[data-action=sources]{display:inline-flex;width:6.4cqw}#crumb{max-width:calc(100% - 27px)}#nav .sq{width:6.7cqw}#tools button[data-action=live]{font-size:0;width:6cqw}#tools button[data-action=live]:before{content:'AI';font-size:12px}}
+#tools .tour svg.ico,#tools .tour:first-child svg.ico{width:1.32em;height:1.32em;flex:none}
+#tools .tour{display:inline-flex;flex-direction:row;white-space:nowrap}
+#tools button.tour:first-child{font-size:.94em;width:auto}
+@property --inner{syntax:"<percentage>";initial-value:0%;inherits:false}
+@property --outer{syntax:"<percentage>";initial-value:0%;inherits:false}
+#flight{--inner:0%;--outer:0%}
+
+#paper .area b{opacity:.65}
+#paper[data-mode=explore] .area:not(:focus-visible):not(.lit):not(.cue) b{opacity:.42;width:.9cqw;height:.9cqw}
+#paper[data-mode=explore] .area:not(:focus-visible):not(.lit):not(.cue) b:after{width:.35cqw;height:.35cqw}
+.area[data-moving]{z-index:2}
+#side .related button{gap:.55em}
+#side .related small{margin-left:auto}
+#side .related svg{flex-shrink:0}
+#side .related span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side .related small{white-space:nowrap}
+#paper .area.lit b{opacity:1}
+#side .story{max-width:100%}
+#side .wrow span:not(.thumb){line-height:1.15}
+#side .wrow small{flex-shrink:0}
+#paper[data-mode=quiz] .area b{opacity:1}
+#paper .area.marked b{opacity:1}
+@media(min-width:741px){
+#side{overflow:auto;scrollbar-width:thin;pointer-events:auto}
+#paper[data-place=home] #side{top:16%;width:25%}
+#title{max-width:44%}
+}
+@media(max-width:590px),(max-width:740px) and (orientation:portrait){
+#side{overflow:visible}
+#paper #pins .anno{max-width:29cqw;white-space:normal}
+#paper[data-mode=explore] .area:not(:focus-visible):not(.lit):not(.cue) b{width:2.1cqw;height:2.1cqw}
+#paper[data-mode=explore] .area:not(:focus-visible):not(.lit):not(.cue) b:after{width:1.1cqw;height:1.1cqw}
+}
+
+#title h1{font-weight:520}
+#title{white-space:nowrap}
+#drawing img,.prior img{background:#f5f2eb}
+#paper[data-place=home] .anno.intro{background:transparent}
+#paper .area[data-moving] span{display:none}
+@media(min-width:741px){
+ #title{max-width:47%}
+ .story div,.wrow small,.related small{color:#574e47}
+ #paper[data-place=home] #side{top:15.6%;bottom:5.7%}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:590px){
+ #title h1{font-size:6.1cqw}
+ #paper #pins .anno{width:max-content;max-width:28cqw}
+ #paper[data-place=home] #pins .anno.intro{font-size:2.95cqw;max-width:35cqw}
+ #paper #pins .anno span{white-space:nowrap}
+ #paper #pins .anno:not(.intro) span{font-size:2.36cqw}
+ #paper .area[data-id=ferry]{min-width:12cqw}
+}
+
+#paper[data-place=nanjing] .anno[data-id=tram]{border-color:#873e30;color:#763125}
+#paper[data-place=lights] #wires path{stroke:#fff5db;filter:drop-shadow(0 1px .75px #222)}
+#paper[data-place=lights] #wires circle{fill:#fff1bf;stroke:#453924}
+#paper[data-place=lights] .anno{background:#fffaee}
+@media(min-width:741px){
+#paper[data-place=lights] #title h1{font-size:2.38cqw!important}
+#paper[data-place=mooncake] #title h1{font-size:2.7cqw!important}
+#paper[data-place=home] #side .related button,#paper[data-place=lane] #side .related button{min-height:2.1cqw}
+#paper #side .related button{line-height:1.14}
+}
+</style></head>
+<body><main id="atlas">
+<header><div id="nav"></div><div id="omnibox"><nav id="crumb"></nav><input id="search" type="search" autocomplete="off" aria-label="搜索地点或英文词" placeholder="搜索地点或单词"><button id="go" aria-label="搜索或查看目录"></button></div><div id="tools"></div></header>
+<div id="page"><section class="paper" id="paper"><section id="title"></section><section id="side"></section><div id="illustration"><div id="drawing"></div><svg id="wires" viewBox="0 0 1000 562.8" preserveAspectRatio="none" aria-hidden="true"></svg><div id="pins"></div><div id="lens"></div></div><div id="quiz" hidden></div></section></div>
+<div id="popup" hidden></div>
+</main><aside id="notice" role="status" aria-live="polite"></aside>
+<script>const BOOK={"meta":{"key":"shanghai","kind":"city","en":"Shanghai","zh":"上海","level":"小学英语 A1–A2","voice":"en-GB","sources":[["上海市政府 · 黄浦江水上交通与两岸地标","https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html"],["上海市政府 · 东方明珠悬空观光廊","https://www.shanghai.gov.cn/nw4411/20250102/fe73f277a9794396b5d501956a490405.html"],["上海市政府 · 外滩海关大楼","https://www.shanghai.gov.cn/nw4411/20250929/222f09ea1ab4462592c433197d1d5330.html"],["上海市政府 · 豫园和老城厢","https://english.shanghai.gov.cn/en-ScenicSpots/20231205/dc76893b94c248d195eaf7f4d44c6597.html"],["上海市政府 · 湖心亭茶楼","https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250815/6ff634b100c642ccaefed811cf08d659.html"],["上海市政府 · 九曲桥边的上海早餐","https://english.shanghai.gov.cn/en-TimeHonored-travelinshanghai/20240801/62cdccd8f1ed4354aa91d6294bd1ec96.html"],["上海市政府 · 南京路步行街","https://english.shanghai.gov.cn/en-ScenicSpots/20231226/45172d56a204477195888159d4698ac8.html"],["上海黄浦 · 南京东路铛铛观光车","https://m.thepaper.cn/baijiahao_16978377"],["上海市政府 · 南京东路真老大房与鲜肉月饼","https://english.shanghai.gov.cn/en-TrendyStores/20241024/4649c91c13404df59b823438e4e892e7.html"],["上海市政府 · 南京东路、和平饭店和外滩","https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20251124/9f1658ae899240d19c52784bddfed782.html"]],"credits":"插画由 OpenAI 图像模型绘制，英式英语由 Kokoro 语音模型合成。驾驶舱、钟楼和店铺内部为教学想象图。城市间距、视线和动画时间已作调整，路线供探索联想。南京路上的观光车、街景和真老大房柜台为插画示意，店铺相对位置和车行路线经过简化。"},"pages":{"home":{"en":"Shanghai","zh":"上海","ex":"Can you spot the ferry on the river?","cn":"你能在黄浦江上找到渡轮吗？","short":"Shanghai","aliases":"上海全景 黄浦江 浦东 陆家嘴 上海中心 上海滩","focus":[69.63,46.93],"spots":[{"id":"tower","x":68.765,"y":22.588,"rx":3.086,"ry":21.93,"to":"pearl","label":[52.963,20.175]},{"id":"ferry","x":81.975,"y":73.684,"rx":7.901,"ry":5.921,"to":"ferry","label":[88.765,92.325],"title":"Ferry","caption":"登上渡轮"},{"id":"clocktower","x":57.531,"y":66.447,"rx":2.84,"ry":8.991,"to":"bund","label":[39.877,33.114]},{"id":"river","x":44.444,"y":50.658,"rx":3.951,"ry":3.07,"to":"ferry"},{"id":"dome","x":48.519,"y":64.912,"rx":2.84,"ry":5.482,"to":"bund"},{"id":"tall","x":96.173,"y":20.395,"rx":1.605,"ry":16.886},{"id":"street","x":37.16,"y":83.333,"rx":2.963,"ry":3.07,"to":"nanjing","label":[43.827,93.86],"title":"Nanjing Road","caption":"南京路步行街","quiz":false}],"motion":[{"type":"ripples","at":[61.975,62.281],"size":1,"tilt":0.28,"count":99,"clip":[[60.741,55.482],[99.506,68.421],[99.506,98.684],[89.753,98.904],[62.346,73.026]],"end":[99.383,84.868]},{"type":"ripples","at":[39.877,49.123],"size":1,"tilt":0.21,"count":40,"end":[55.556,53.947]},{"type":"boat","at":[67.407,59.43],"size":0.43,"phase":0.39,"seconds":11,"end":[39.63,46.272]},{"type":"boat","at":[58.395,58.333],"size":1.3,"phase":0.43,"seconds":13,"id":"ferry","style":"shanghai","end":[100.0,85.307]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[54.815,70.395],[55.309,63.158],[55.926,62.281],[56.296,58.553],[57.778,57.018],[57.901,50.0],[58.025,57.237],[59.136,58.333],[59.259,62.061],[59.877,62.939],[60.0,68.202],[60.617,69.079],[62.222,71.491],[63.086,78.07]]},{"type":"birds","at":[33.827,30.263],"size":1.12,"count":4,"seconds":15,"phase":0.22,"end":[79.506,8.333]},{"type":"people","at":[63.951,83.772],"size":0.8,"count":6,"seconds":14,"end":[83.457,99.781]},{"type":"people","at":[79.877,98.026],"size":0.7,"count":4,"seconds":13,"end":[63.333,83.333]},{"type":"people","at":[35.926,80.263],"size":0.73,"count":5,"seconds":13,"end":[52.963,97.588]},{"type":"clock","at":[56.772,65.789],"size":0.41,"ratio":0.75,"tilt":0.26},{"type":"clock","at":[58.802,65.789],"size":0.4,"ratio":0.66,"tilt":-0.24}],"more":["nanjing","ferry","pearl","lane"]},"ferry":{"en":"The River Ferry","zh":"黄浦江渡轮","ex":"Where does the captain sit?","cn":"船长坐在哪儿呢？","short":"River Ferry","aliases":"轮渡 过江 轮船 船舱","focus":[68.148,62.5],"spots":[{"id":"wheelhouse","x":81.481,"y":58.114,"rx":8.519,"ry":7.895,"to":"cabin","label":[87.654,46.272],"title":"Wheelhouse","caption":"进入驾驶舱"},{"id":"deck","x":49.383,"y":57.895,"rx":6.667,"ry":4.605},{"id":"ring","x":54.198,"y":64.693,"rx":1.481,"ry":2.412},{"id":"stairs","x":66.543,"y":72.368,"rx":2.716,"ry":7.675},{"id":"flag","x":40.37,"y":47.588,"rx":2.346,"ry":3.947},{"id":"clocktower","x":83.21,"y":10.088,"rx":3.58,"ry":9.211,"to":"bund","label":[67.654,7.675]},{"id":"bike","x":82.469,"y":77.193,"rx":3.086,"ry":3.509,"to":"lane","label":[59.506,87.939],"title":"Old Town","caption":"骑车去老街"}],"motion":[{"type":"ripples","at":[32.099,35.526],"size":1,"tilt":0.072,"count":85,"end":[73.704,46.711]},{"type":"boat","at":[32.099,36.842],"size":0.53,"phase":0.42,"seconds":12,"end":[72.963,44.079]},{"type":"ripples","at":[36.173,86.842],"size":1,"tilt":0.11,"count":99,"clip":[[34.321,77.193],[63.704,88.377],[90.988,93.202],[100.0,90.351],[100.0,100.0],[33.951,100.0]],"end":[99.383,96.491]},{"type":"wake","at":[37.037,75.0],"size":1,"end":[96.173,90.789]},{"type":"people","at":[36.667,27.851],"size":0.69,"count":8,"seconds":18,"end":[74.815,33.772]},{"type":"light","at":[81.235,44.737],"size":0.38},{"type":"birds","at":[59.877,9.43],"size":0.95,"count":3,"phase":0.23,"end":[94.691,4.825]}],"more":["cabin","bund","lane"]},"cabin":{"en":"The Wheelhouse","zh":"渡轮驾驶舱","ex":"Which way are we going? Look for the compass.","cn":"我们往哪儿开？找找罗盘。","short":"Wheelhouse","aliases":"船长 舵轮 驾驶室 示意","focus":[58.395,62.061],"spots":[{"id":"compass","x":42.099,"y":50.658,"rx":5.432,"ry":7.018,"to":"compass","label":[46.049,37.281]},{"id":"wheel","x":54.444,"y":76.316,"rx":6.79,"ry":13.596},{"id":"screen","x":82.716,"y":56.579,"rx":5.679,"ry":8.553},{"id":"seat","x":43.457,"y":85.746,"rx":5.679,"ry":8.991},{"id":"phone","x":68.395,"y":54.167,"rx":1.605,"ry":4.825},{"id":"tower","x":82.593,"y":27.851,"rx":2.963,"ry":9.649,"to":"pearl","label":[68.889,19.737]},{"id":"window","x":51.852,"y":24.342,"rx":3.58,"ry":9.43,"to":"bund"}],"motion":[{"type":"sweep","at":[82.716,56.798],"size":44,"ratio":0.898},{"type":"needle","at":[42.099,49.781],"size":31,"ratio":0.55},{"type":"light","at":[46.79,8.114],"size":1.4},{"type":"light","at":[87.778,7.456],"size":1.4},{"type":"ripples","at":[79.259,39.035],"size":1,"tilt":0,"end":[94.568,44.737]},{"type":"birds","at":[58.519,19.518],"size":0.68,"count":3,"phase":0.18,"clip":[[60.247,12.719],[74.938,12.061],[74.321,36.842],[57.901,36.623]],"end":[76.667,26.096]}],"more":["compass","pearl","bund"]},"compass":{"en":"The Compass","zh":"船上的罗盘","ex":"Follow the red needle. Can you find north?","cn":"跟着红色指针找找北方。","short":"Compass","aliases":"指南针 磁针 方向 仪表","focus":[62.469,35.965],"spots":[{"id":"needle","x":62.716,"y":26.316,"rx":1.605,"ry":8.991,"label":[44.198,14.693]},{"id":"dial","x":54.321,"y":36.842,"rx":4.321,"ry":7.237},{"id":"pencil","x":82.963,"y":81.14,"rx":7.901,"ry":2.851},{"id":"map","x":44.074,"y":72.807,"rx":7.407,"ry":7.895,"to":"home"},{"id":"tower","x":93.827,"y":19.298,"rx":2.469,"ry":12.061,"to":"pearl","label":[84.444,8.772]},{"id":"ship","x":90.494,"y":46.491,"rx":2.963,"ry":3.07,"to":"ferry"},{"id":"clocktower","x":88.519,"y":59.211,"rx":2.099,"ry":6.798,"to":"bund","label":[75.802,71.93]}],"motion":[{"type":"needle","at":[62.519,35.307],"size":100,"ratio":0.71}],"more":["pearl","bund","ferry"]},"pearl":{"en":"Oriental Pearl Tower","zh":"东方明珠","ex":"Take the lift up to the big pink ball.","cn":"乘电梯去上面的大粉球里吧。","short":"Oriental Pearl","aliases":"上海东方明珠广播电视塔 陆家嘴","focus":[74.568,31.36],"spots":[{"id":"sphere","x":75.062,"y":69.518,"rx":7.16,"ry":8.991,"to":"sky"},{"id":"lift","x":78.148,"y":29.167,"rx":1.358,"ry":9.211,"to":"sky","label":[88.889,12.719],"title":"Take the lift","caption":"乘电梯"},{"id":"bridge","x":60.37,"y":88.377,"rx":4.568,"ry":3.947},{"id":"floor","x":72.84,"y":30.263,"rx":3.086,"ry":3.289,"to":"sky","label":[53.457,26.754],"title":"Glass Walkway","caption":"走进上球体"},{"id":"road","x":50.864,"y":78.07,"rx":2.593,"ry":5.044},{"id":"ship","x":42.099,"y":91.886,"rx":3.457,"ry":3.728,"to":"ferry","label":[41.975,61.842]},{"id":"pond","x":90.617,"y":54.167,"rx":3.951,"ry":3.509,"to":"pond","quiz":false}],"motion":[{"type":"elevator","at":[78.148,18.64],"size":1,"end":[78.148,38.377]},{"type":"birds","at":[34.691,42.105],"size":1.05,"phase":0.51,"count":4,"seconds":14,"end":[68.642,12.939]},{"type":"people","at":[36.049,69.079],"size":0.67,"count":6,"seconds":14,"end":[51.605,89.035]},{"type":"ripples","at":[37.037,92.544],"size":1,"tilt":0.51,"end":[50.494,99.561]},{"type":"people","at":[47.037,60.965],"size":0.56,"count":5,"seconds":13,"end":[67.901,53.509]}],"more":["sky","ferry","pond"]},"sky":{"en":"Above the City","zh":"玻璃观光廊","ex":"Look down! The boats look so small.","cn":"往下看！船都变得好小。","short":"Glass Walkway","aliases":"高空 透明 东方明珠观光层 观景台","focus":[70.864,50.0],"spots":[{"id":"binocs","x":48.642,"y":58.553,"rx":4.321,"ry":5.263,"to":"lane","label":[40.123,45.175],"title":"Old Town","caption":"远眺老城厢"},{"id":"floor","x":78.025,"y":90.57,"rx":10.617,"ry":6.798},{"id":"bag","x":90.494,"y":63.816,"rx":1.728,"ry":3.07},{"id":"rail","x":55.062,"y":68.202,"rx":3.704,"ry":1.974},{"id":"ship","x":69.753,"y":55.702,"rx":2.963,"ry":2.851,"to":"ferry","label":[63.58,76.316]},{"id":"clocktower","x":60.494,"y":27.632,"rx":2.716,"ry":7.456,"to":"bund","label":[72.963,14.254]},{"id":"roof","x":48.148,"y":21.93,"rx":3.086,"ry":2.412,"to":"lane"}],"motion":[{"type":"boat","at":[94.568,33.991],"size":0.42,"phase":0.24,"seconds":19,"clip":[[49.136,59.211],[94.568,28.728],[93.457,53.07],[50.741,69.737]],"end":[50.494,61.623]},{"type":"ripples","at":[59.136,55.044],"size":1,"tilt":-0.4,"count":96,"clip":[[50.864,60.088],[93.951,32.456],[93.951,53.289],[50.988,69.518]],"end":[93.21,58.991]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[62.84,50.219],[63.58,62.061],[62.593,62.061],[62.099,50.219]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[73.951,41.667],[75.926,40.132],[77.407,58.553],[74.938,59.211]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[84.815,33.114],[85.679,32.675],[85.926,56.36],[85.062,56.798]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[58.519,54.167],[94.938,42.982],[94.938,44.518],[58.519,55.044]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[84.815,54.825],[89.259,43.421],[97.531,48.684],[98.889,67.105],[85.062,75.658]]},{"type":"car","at":[58.519,45.175],"size":0.24,"seconds":7,"end":[46.543,53.947]}],"more":["lane","bund","ferry"]},"bund":{"en":"The Bund","zh":"外滩","ex":"Which building tells us the time?","cn":"哪栋楼能告诉我们时间？","short":"The Bund","aliases":"外滩建筑群 江海关 海关大楼 钟楼","focus":[62.593,32.895],"spots":[{"id":"clock","x":63.21,"y":24.123,"rx":5.185,"ry":7.018,"to":"clock","label":[46.173,12.939],"title":"Clock Tower","caption":"进入海关钟楼"},{"id":"dome","x":87.531,"y":19.298,"rx":4.938,"ry":11.623},{"id":"lamp","x":59.753,"y":87.5,"rx":1.481,"ry":3.947},{"id":"trees","x":50.247,"y":76.974,"rx":2.716,"ry":5.044},{"id":"ship","x":90.741,"y":90.132,"rx":7.037,"ry":4.825,"to":"ferry","label":[73.086,91.667]},{"id":"steps","x":67.901,"y":69.956,"rx":3.951,"ry":2.632,"to":"lane","label":[45.926,62.061],"title":"Old Town","caption":"步行去老街"},{"id":"flag","x":64.691,"y":3.728,"rx":1.852,"ry":2.193},{"id":"street","x":50.0,"y":89.912,"rx":4.568,"ry":2.412,"to":"nanjing","label":[38.889,80.702],"title":"Nanjing Road","caption":"去南京路","quiz":false}],"motion":[{"type":"clock","at":[60.642,24.211],"size":0.65,"ratio":0.84,"tilt":0.16},{"type":"clock","at":[66.025,24.167],"size":0.65,"ratio":0.77,"tilt":-0.19},{"type":"car","at":[32.346,99.561],"size":0.89,"phase":0.53,"seconds":9,"end":[100.0,64.693]},{"type":"car","at":[100.0,67.544],"size":0.84,"phase":0.25,"seconds":10,"end":[33.827,100.0]},{"type":"people","at":[34.198,90.351],"size":0.87,"seconds":17,"count":6,"end":[65.309,76.754]},{"type":"people","at":[98.889,70.175],"size":0.83,"count":7,"seconds":19,"end":[64.938,86.404]},{"type":"ripples","at":[82.716,91.228],"size":1,"tilt":-0.26,"end":[98.025,99.781]},{"type":"birds","at":[34.321,22.588],"size":1.05,"count":4,"phase":0.34,"end":[62.716,2.851]}],"more":["nanjing","clock","ferry"]},"clock":{"en":"Inside the Clock","zh":"海关钟楼内部","ex":"What makes the hands move?","cn":"是什么带着指针转动呢？","short":"Clock Tower","aliases":"钟表 机房 大钟 钟楼 示意","focus":[60.988,48.246],"spots":[{"id":"gear","x":65.432,"y":67.325,"rx":5.679,"ry":10.526,"to":"gears","label":[50.0,89.035],"title":"Clockwork","caption":"走近齿轮"},{"id":"face","x":52.716,"y":24.781,"rx":7.654,"ry":17.105,"to":"bund"},{"id":"bell","x":77.16,"y":19.298,"rx":5.309,"ry":8.772},{"id":"light","x":72.963,"y":40.351,"rx":1.481,"ry":3.289},{"id":"staircase","x":42.222,"y":71.053,"rx":2.963,"ry":14.035},{"id":"tower","x":93.086,"y":30.044,"rx":2.469,"ry":8.553,"to":"pearl","label":[83.58,44.518]}],"motion":[{"type":"clock","at":[52.741,24.956],"size":4.22,"ratio":0.8,"tilt":0.022},{"type":"spokes","at":[65.432,67.325],"size":47,"ratio":0.967,"speed":0.4,"count":8},{"type":"spokes","at":[57.778,77.851],"size":26,"ratio":1,"speed":-0.75,"count":7},{"type":"light","at":[72.963,39.693],"size":1.55},{"type":"light","at":[60.247,12.5],"size":1.4},{"type":"motes","at":[78.889,18.86],"size":1,"count":27,"end":[98.765,90.57]}],"more":["gears","pearl","bund"]},"gears":{"en":"Turning Gears","zh":"转动的齿轮","ex":"Which gear turns faster?","cn":"哪个齿轮转得更快？","short":"Clockwork","aliases":"机芯 大钟 零件 钟摆","focus":[62.469,41.667],"spots":[{"id":"gear","x":56.296,"y":39.035,"rx":10.617,"ry":18.64,"to":"clock","label":[39.259,8.333]},{"id":"pend","x":79.63,"y":71.491,"rx":3.58,"ry":6.798},{"id":"weights","x":39.63,"y":55.702,"rx":2.716,"ry":7.895},{"id":"teeth","x":68.765,"y":28.947,"rx":2.84,"ry":3.07},{"id":"glasses","x":54.691,"y":84.868,"rx":5.062,"ry":3.289},{"id":"watch","x":68.272,"y":85.307,"rx":3.827,"ry":3.728,"to":"clock"},{"id":"ship","x":96.296,"y":43.202,"rx":1.975,"ry":2.412,"to":"ferry","label":[89.877,61.623]}],"motion":[{"type":"train","at":[56.049,39.035],"size":1,"end":[73.21,41.886]},{"type":"swing","at":[79.506,55.044],"size":1,"end":[79.506,71.491]}],"more":["clock","ferry","bund"]},"lane":{"en":"The Old Town","zh":"豫园老街","ex":"Follow the steam. What can you smell?","cn":"跟着热气走，你闻到了什么？","short":"Old Town","aliases":"上海老城厢 豫园商城 城隍庙 美食","focus":[66.049,53.289],"spots":[{"id":"shop","x":84.691,"y":69.737,"rx":5.556,"ry":7.895,"to":"kitchen","label":[82.963,44.079],"title":"Dumpling shop","caption":"走进小笼店"},{"id":"lantern","x":71.111,"y":59.211,"rx":1.605,"ry":3.728},{"id":"bike","x":37.901,"y":88.596,"rx":2.716,"ry":7.456,"to":"bund"},{"id":"lane","x":59.753,"y":66.667,"rx":2.222,"ry":8.114,"to":"pond"},{"id":"teahouse","x":90.617,"y":16.228,"rx":6.173,"ry":10.307,"to":"pond","label":[69.506,12.5],"title":"Zigzag Bridge","caption":"去九曲桥"},{"id":"vase","x":48.519,"y":44.298,"rx":1.605,"ry":3.728,"to":"tea","label":[40.864,29.167],"title":"Tea break","caption":"上楼喝茶"},{"id":"roof","x":49.259,"y":21.93,"rx":5.926,"ry":3.728}],"motion":[{"type":"people","at":[62.346,57.675],"size":2.13,"seconds":11,"count":2,"phase":0.56,"end":[45.556,98.904]},{"type":"steam","at":[79.259,71.053],"size":1.3,"count":3},{"type":"light","at":[71.235,59.211],"size":1.2},{"type":"light","at":[95.926,63.596],"size":1.4},{"type":"light","at":[51.358,60.526],"size":0.87}],"more":["kitchen","pond","tea","nanjing"]},"pond":{"en":"The Zigzag Bridge","zh":"豫园九曲桥","ex":"Can you follow the bridge to the teahouse?","cn":"你能沿着九曲桥走到茶楼吗？","short":"Zigzag Bridge","aliases":"湖心亭 豫园 荷花池","focus":[69.012,58.772],"spots":[{"id":"bridge","x":52.469,"y":71.272,"rx":5.062,"ry":7.237,"to":"lane","label":[40.741,71.491],"title":"Old Town","caption":"过桥逛老街"},{"id":"teahouse","x":78.765,"y":38.816,"rx":14.074,"ry":19.737,"to":"tea","label":[49.383,7.675]},{"id":"fish","x":80.741,"y":84.43,"rx":4.074,"ry":3.728,"to":"lotus","label":[64.444,93.64],"title":"Lotus Pond","caption":"跟着鱼游"},{"id":"willow","x":36.543,"y":38.377,"rx":3.086,"ry":9.868},{"id":"lantern","x":62.346,"y":49.342,"rx":1.358,"ry":2.851},{"id":"pond","x":69.136,"y":75.439,"rx":5.309,"ry":4.386,"to":"lotus"},{"id":"shop","x":56.049,"y":18.421,"rx":3.58,"ry":5.702,"to":"lane"}],"motion":[{"type":"ripples","at":[61.111,70.175],"size":1,"tilt":-0.11,"count":99,"end":[99.012,99.342]},{"type":"koi","at":[68.889,79.386],"size":0.61,"id":"fish","seconds":15,"phase":0.31,"end":[92.84,87.5]},{"type":"koi","at":[76.049,78.728],"size":0.4,"seconds":11,"phase":0.79,"colour":"cream","end":[93.704,72.149]},{"type":"koi","at":[67.778,84.43],"size":0.43,"seconds":14,"phase":0.38,"end":[89.259,93.421]},{"type":"people","at":[43.951,30.702],"size":0.75,"seconds":16,"count":6,"end":[62.099,20.614]},{"type":"butterfly","at":[47.531,87.061],"size":0.85,"count":1}],"more":["tea","lotus","lane"]},"lotus":{"en":"The Lotus Pond","zh":"荷花池","ex":"What is swimming under the leaves?","cn":"荷叶下面有什么在游？","short":"Lotus Pond","aliases":"锦鲤 鲤鱼 花园 池塘","focus":[74.074,53.07],"spots":[{"id":"lotus","x":83.58,"y":32.456,"rx":8.889,"ry":12.5},{"id":"fish","x":54.074,"y":74.342,"rx":5.679,"ry":4.825,"to":"pond","label":[50.123,54.386],"title":"Follow the fish","caption":"游回九曲桥"},{"id":"leaf","x":73.951,"y":57.018,"rx":9.506,"ry":8.114},{"id":"bridge","x":55.802,"y":35.307,"rx":6.296,"ry":6.36,"to":"pond"},{"id":"bud","x":95.185,"y":17.325,"rx":2.346,"ry":5.921},{"id":"rock","x":41.235,"y":46.711,"rx":4.321,"ry":8.772},{"id":"teahouse","x":46.42,"y":12.939,"rx":3.58,"ry":7.018,"to":"tea","label":[61.728,10.526],"title":"Tea break","caption":"去湖心亭喝茶"}],"motion":[{"type":"ripples","at":[35.802,69.298],"size":1,"tilt":-0.07,"count":48,"end":[79.753,97.368]},{"type":"koi","at":[41.852,69.956],"size":1.18,"seconds":19,"id":"fish","phase":0.28,"end":[71.728,82.675]},{"type":"koi","at":[43.704,88.596],"size":0.84,"seconds":18,"phase":0.74,"colour":"cream","end":[69.136,94.518]},{"type":"koi","at":[59.753,69.737],"size":0.64,"seconds":12,"phase":0.88,"colour":"gold","end":[76.049,75.0]},{"type":"butterfly","at":[77.16,21.711],"size":1.7,"count":2}],"more":["pond","tea","lane"]},"tea":{"en":"Time for Tea","zh":"湖心亭茶楼","ex":"Two cups, three cakes. How can we share?","cn":"两杯茶，三块糕，怎么分呢？","short":"Teahouse","aliases":"湖心亭 喝茶 点心","focus":[72.099,62.719],"spots":[{"id":"pot","x":83.58,"y":59.868,"rx":7.407,"ry":8.772},{"id":"cup","x":78.642,"y":73.246,"rx":3.333,"ry":4.386},{"id":"cake","x":58.148,"y":70.395,"rx":5.432,"ry":5.921,"to":"buns","label":[43.951,63.377],"title":"More snacks","caption":"再尝尝小笼包"},{"id":"tea","x":67.037,"y":81.579,"rx":4.568,"ry":3.07},{"id":"vase","x":62.593,"y":57.237,"rx":2.469,"ry":6.579},{"id":"bridge","x":70.37,"y":35.746,"rx":5.062,"ry":8.991,"to":"pond","label":[48.765,26.535]},{"id":"tower","x":77.531,"y":13.816,"rx":1.358,"ry":6.36,"to":"pearl","label":[62.963,10.746]}],"motion":[{"type":"steam","at":[79.012,71.491],"size":0.86},{"type":"steam","at":[72.346,64.912],"size":1.1},{"type":"people","at":[68.765,27.851],"size":0.5,"seconds":7,"count":2,"end":[73.827,31.36]},{"type":"light","at":[41.235,16.228],"size":2.3},{"type":"motes","at":[40.37,25.658],"size":1,"count":26,"end":[81.235,91.667]}],"more":["pond","buns","pearl"]},"kitchen":{"en":"In the Kitchen","zh":"小笼店后厨","ex":"How does the cook close the dumpling?","cn":"师傅是怎么把小笼包捏拢的？","short":"Kitchen","aliases":"包小笼包 擀皮 蒸笼","focus":[76.049,50.0],"spots":[{"id":"cook","x":78.765,"y":26.974,"rx":4.568,"ry":10.307},{"id":"basket","x":44.691,"y":55.921,"rx":7.654,"ry":8.333,"to":"buns","label":[40.0,37.719],"title":"Open the basket","caption":"看这一笼"},{"id":"roll","x":70.0,"y":63.596,"rx":5.185,"ry":2.851},{"id":"skin","x":65.556,"y":67.982,"rx":3.457,"ry":2.193},{"id":"filling","x":88.765,"y":60.526,"rx":4.938,"ry":5.263,"to":"soup"},{"id":"dumpling","x":77.654,"y":48.026,"rx":1.975,"ry":3.289,"to":"soup","label":[61.975,46.93],"title":"Look inside","caption":"看看馅儿"},{"id":"window","x":64.938,"y":21.491,"rx":5.679,"ry":9.649,"to":"lane","label":[48.889,12.061]}],"motion":[{"type":"steam","at":[44.321,53.509],"size":1.46,"count":5},{"type":"people","at":[62.716,32.675],"size":0.85,"seconds":8,"count":2,"end":[67.654,25.219]},{"type":"light","at":[56.296,26.316],"size":1.2},{"type":"motes","at":[50.494,16.886],"size":1,"count":32,"end":[80.617,71.93]}],"more":["buns","soup","lane"]},"buns":{"en":"Soup Dumplings","zh":"一笼小笼包","ex":"Count the dumplings in the steamer.","cn":"数数蒸笼里有几只小笼包。","short":"Dumplings","aliases":"早餐 南翔 汤包 点心 小吃","focus":[63.21,43.202],"spots":[{"id":"dumpling","x":64.444,"y":31.36,"rx":12.963,"ry":14.693,"to":"soup","label":[42.469,19.298],"title":"Look inside","caption":"看小笼包里面"},{"id":"chopsticks","x":56.296,"y":84.211,"rx":7.654,"ry":3.728},{"id":"cup","x":41.605,"y":56.579,"rx":4.938,"ry":9.43,"to":"tea","label":[38.395,37.061]},{"id":"spoon","x":81.975,"y":71.93,"rx":6.667,"ry":8.553,"to":"soup"},{"id":"vinegar","x":54.074,"y":70.833,"rx":6.049,"ry":7.456},{"id":"lid","x":86.79,"y":16.667,"rx":7.654,"ry":9.43,"to":"kitchen","label":[70.864,9.211],"title":"Kitchen","caption":"去后厨"},{"id":"basket","x":70.0,"y":56.579,"rx":8.148,"ry":5.263,"to":"kitchen"}],"motion":[{"type":"steam","at":[62.963,33.114],"size":2.2,"count":4},{"type":"steam","at":[52.099,38.158],"size":1.37,"count":3},{"type":"steam","at":[41.605,52.851],"size":1.4,"count":3},{"type":"steam","at":[81.605,71.491],"size":1.36,"count":2}],"more":["soup","kitchen","tea"]},"soup":{"en":"Inside a Dumpling","zh":"小笼包剖面","ex":"Where is the soup hiding?","cn":"汤汁藏在哪儿呢？","short":"Inside a Dumpling","aliases":"小笼馒头 肉馅 内部","focus":[60.741,57.237],"spots":[{"id":"soup","x":57.284,"y":69.737,"rx":7.531,"ry":3.509},{"id":"filling","x":60.617,"y":57.018,"rx":4.815,"ry":7.018,"to":"kitchen","label":[41.481,49.561],"title":"Make one","caption":"去后厨包一只"},{"id":"ginger","x":43.704,"y":21.93,"rx":6.049,"ry":5.921},{"id":"skin","x":73.086,"y":48.684,"rx":5.679,"ry":12.061,"to":"kitchen"},{"id":"spoon","x":88.272,"y":34.868,"rx":4.444,"ry":8.333},{"id":"dumpling","x":79.506,"y":10.307,"rx":6.173,"ry":6.798,"to":"buns","label":[64.321,15.57],"title":"Full basket","caption":"回到蒸笼"},{"id":"chopsticks","x":84.444,"y":84.211,"rx":7.037,"ry":3.728}],"motion":[{"type":"steam","at":[58.519,63.816],"size":2,"count":3},{"type":"steam","at":[78.642,14.474],"size":1.89,"count":5},{"type":"simmer","at":[57.407,70.395],"size":1}],"more":["kitchen","buns","tea"]},"nanjing":{"en":"Nanjing Road","zh":"南京路步行街","ex":"Can you catch the little red trolley?","cn":"南京路步行街上，你能追上红色铛铛车吗？","short":"Nanjing Road","aliases":"南京东路 南京路步行街 铛铛车 叮当车 百货商店 East Nanjing Road Pedestrian Street","focus":[64.198,61.404],"spots":[{"id":"tram","x":66.049,"y":71.93,"rx":7.16,"ry":4.605,"to":"trolley","label":[58.272,88.816],"title":"Hop on","caption":"坐铛铛车"},{"id":"bakery","x":76.049,"y":54.386,"rx":4.074,"ry":5.263,"to":"bakery","label":[68.642,15.57],"title":"Bakery","caption":"真老大房"},{"id":"sign","x":91.358,"y":90.789,"rx":5.062,"ry":3.289,"to":"bund"},{"id":"bench","x":62.346,"y":95.395,"rx":2.469,"ry":2.412},{"id":"lamp","x":81.728,"y":77.412,"rx":1.481,"ry":3.947,"to":"lights","label":[89.506,72.368],"title":"Night lights","caption":"看夜景"},{"id":"shopper","x":43.21,"y":72.807,"rx":1.728,"ry":3.509},{"id":"dome","x":45.432,"y":20.833,"rx":4.938,"ry":5.044},{"id":"tower","x":82.346,"y":11.842,"rx":1.852,"ry":7.456,"to":"pearl"},{"id":"flag","x":46.79,"y":1.974,"rx":1.358,"ry":1.974,"quiz":false}],"motion":[{"type":"signage","at":[91.235,90.351],"size":1},{"type":"birds","at":[33.21,15.132],"size":0.85,"count":3,"seconds":16,"phase":0.56,"end":[70.988,3.947]},{"type":"people","at":[33.951,80.702],"size":1.23,"seconds":33,"count":8,"end":[97.778,51.974]},{"type":"people","at":[92.716,55.482],"size":1.04,"seconds":34,"count":6,"end":[35.185,81.36]},{"type":"tramcar","at":[39.012,85.307],"size":1.08,"phase":0.36,"seconds":16,"id":"tram","end":[95.679,57.237]},{"type":"people","at":[37.778,94.737],"size":1.29,"seconds":30,"count":9,"end":[97.654,64.693]},{"type":"people","at":[98.889,65.351],"size":1.25,"seconds":28,"count":6,"end":[41.852,95.175]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[36.667,94.737],[38.519,89.254],[41.111,87.061],[44.938,89.474],[46.42,95.175],[44.321,99.561],[37.531,100.0]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[48.148,87.939],[49.877,83.772],[51.605,86.404],[50.494,91.886],[50.494,100.0],[49.506,100.0],[49.383,89.693]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[51.975,89.254],[54.444,84.868],[58.025,83.553],[60.741,89.035],[58.272,92.325],[54.198,94.956]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[65.802,82.018],[67.778,79.167],[69.506,82.018],[68.272,85.526],[68.272,94.737],[66.914,94.737],[67.16,85.307]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[71.235,85.526],[73.457,79.825],[76.667,78.289],[79.753,83.114],[78.395,89.693],[74.074,91.228]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[80.247,79.386],[81.852,74.781],[83.457,77.632],[82.222,81.14],[82.593,88.816],[81.235,88.816],[81.481,80.921]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[82.963,80.044],[83.951,74.123],[87.654,71.93],[90.37,74.561],[91.852,70.175],[96.173,69.298],[97.654,75.877],[92.346,82.895],[86.667,85.526]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[96.667,70.614],[97.901,67.763],[99.383,71.053],[98.642,73.465],[99.012,82.018],[97.284,82.237]]},{"type":"light","at":[81.852,77.851],"size":0.81},{"type":"light","at":[67.284,82.237],"size":0.63}],"more":["trolley","bakery","lights"]},"trolley":{"en":"All Aboard!","zh":"观光铛铛车","ex":"What is the boy pointing at?","cn":"小男孩正指着什么？","short":"Trolley Ride","aliases":"观光车 南京路铛铛车 叮当车 观光小火车 Sightseeing Trolley tram","focus":[66.173,59.868],"spots":[{"id":"driver","x":81.852,"y":58.553,"rx":3.21,"ry":8.333},{"id":"brass","x":85.556,"y":53.289,"rx":1.358,"ry":3.07,"label":[70.988,46.93]},{"id":"tyre","x":83.333,"y":87.061,"rx":3.951,"ry":6.579},{"id":"cap","x":47.531,"y":65.789,"rx":1.481,"ry":1.974},{"id":"awning","x":76.42,"y":17.105,"rx":11.481,"ry":4.825,"to":"bakery","label":[52.099,12.719],"title":"Bakery","caption":"去真老大房"},{"id":"shoppingbag","x":59.383,"y":65.132,"rx":1.852,"ry":4.167,"to":"bakery"},{"id":"steps","x":58.395,"y":83.333,"rx":4.815,"ry":5.044,"to":"nanjing","label":[43.827,76.316],"title":"Step off","caption":"回步行街"},{"id":"lamp","x":58.148,"y":15.351,"rx":2.716,"ry":5.702,"to":"lights"},{"id":"bakery","x":70.988,"y":32.895,"rx":6.667,"ry":4.825,"to":"bakery"}],"motion":[{"type":"trolleybell","at":[85.679,52.632],"size":1},{"type":"people","at":[31.481,39.474],"size":2.28,"seconds":12,"count":3,"end":[55.802,41.228]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[34.074,19.298],[36.914,17.325],[37.16,24.342],[36.049,28.07],[36.173,39.912],[35.062,39.912],[35.185,26.316]]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[47.16,17.544],[52.593,16.228],[50.494,26.974],[50.988,40.789],[49.012,40.789],[48.642,28.947]]},{"type":"light","at":[58.148,10.746],"size":1.2},{"type":"light","at":[96.049,73.246],"size":1.22},{"type":"light","at":[69.753,23.904],"size":1}],"more":["bakery","lights","nanjing"]},"bakery":{"en":"At the Bakery","zh":"真老大房","ex":"How many mooncakes are in the red box?","cn":"真老大房的红礼盒里有几只月饼？","short":"Bakery","aliases":"真老大房 糕点店 上海老字号 伴手礼 鲜肉月饼 536 Zhen Laodafang","focus":[70.864,64.035],"spots":[{"id":"mooncake","x":68.765,"y":69.518,"rx":10.123,"ry":6.798,"to":"mooncake","label":[57.531,85.088],"title":"Look inside","caption":"掰开月饼"},{"id":"baker","x":74.198,"y":43.64,"rx":3.951,"ry":11.623},{"id":"oven","x":89.383,"y":41.667,"rx":6.049,"ry":7.895},{"id":"box","x":83.333,"y":81.36,"rx":5.679,"ry":7.018,"to":"mooncake"},{"id":"tongs","x":70.37,"y":61.184,"rx":1.728,"ry":2.632},{"id":"shoppingbag","x":94.444,"y":68.202,"rx":3.086,"ry":10.965},{"id":"street","x":51.235,"y":46.491,"rx":3.704,"ry":4.167,"to":"nanjing","label":[43.333,22.368],"title":"Nanjing Road","caption":"回步行街"},{"id":"lamp","x":56.173,"y":24.781,"rx":1.235,"ry":3.289,"to":"lights","label":[60.0,7.456],"title":"After dark","caption":"夜游南京路"},{"id":"ribbon","x":93.827,"y":62.5,"rx":1.728,"ry":2.851}],"motion":[{"type":"steam","at":[68.025,70.614],"size":1.43,"count":4},{"type":"steam","at":[87.037,44.956],"size":0.56,"count":3},{"type":"light","at":[87.531,41.009],"size":1.65},{"type":"light","at":[68.395,14.693],"size":1.63},{"type":"people","at":[40.494,51.535],"size":1.95,"count":2,"seconds":11,"end":[55.802,46.272]},{"type":"foreground","at":[0.0,0.0],"size":1,"clip":[[44.938,49.781],[46.79,40.132],[51.605,39.254],[52.099,47.368],[50.0,49.123]]},{"type":"motes","at":[46.173,26.096],"size":1,"count":16,"end":[66.667,52.193]}],"more":["mooncake","nanjing","lights"]},"mooncake":{"en":"Inside a Mooncake","zh":"鲜肉月饼","ex":"Look at all those thin layers!","cn":"看看酥皮，一层又一层！","short":"Mooncake","aliases":"酥皮 上海鲜肉月饼 糕点 肉馅 中秋","focus":[65.062,66.228],"spots":[{"id":"crust","x":62.099,"y":55.044,"rx":5.185,"ry":5.921},{"id":"meat","x":57.778,"y":68.421,"rx":6.173,"ry":5.263},{"id":"postcard","x":58.519,"y":19.079,"rx":8.025,"ry":9.649,"to":"lights","label":[43.951,26.316],"title":"Night view","caption":"去看夜景"},{"id":"cup","x":39.63,"y":44.518,"rx":5.556,"ry":9.868,"to":"tea"},{"id":"box","x":82.099,"y":25.658,"rx":8.519,"ry":9.211,"to":"bakery","label":[86.049,9.211],"title":"Bakery","caption":"回糕点店"},{"id":"crumb","x":65.679,"y":82.237,"rx":3.457,"ry":3.07},{"id":"fork","x":80.37,"y":83.114,"rx":9.259,"ry":2.632},{"id":"ribbon","x":52.716,"y":35.965,"rx":3.951,"ry":2.412}],"motion":[{"type":"steam","at":[39.012,40.789],"size":1.32,"count":3},{"type":"steam","at":[58.642,67.105],"size":1.7,"count":2},{"type":"steam","at":[75.309,60.088],"size":1.54,"count":2},{"type":"motes","at":[48.395,25.658],"size":1,"count":31,"end":[84.444,82.237]}],"more":["lights","bakery","tea"]},"lights":{"en":"Nanjing Road at Night","zh":"南京路夜景","ex":"Which lights are shaped like balls?","cn":"哪些灯看起来像小圆球？","short":"Night Lights","aliases":"南京东路 南京路步行街夜景 霓虹灯 夜上海 和平饭店 夜游 外滩","focus":[62.346,44.298],"spots":[{"id":"neon","x":85.679,"y":20.175,"rx":2.84,"ry":14.912,"to":"nanjing","label":[71.975,9.868],"title":"Daytime","caption":"回到白天"},{"id":"camera","x":86.049,"y":68.421,"rx":2.099,"ry":3.07,"to":"home"},{"id":"hotel","x":46.42,"y":20.614,"rx":4.691,"ry":13.158,"to":"bund","label":[40.0,38.158],"title":"The Bund","caption":"去外滩"},{"id":"lamp","x":79.63,"y":33.114,"rx":3.58,"ry":6.579},{"id":"tower","x":62.963,"y":39.035,"rx":2.222,"ry":14.693,"to":"pearl"},{"id":"shoppingbag","x":69.012,"y":81.14,"rx":1.358,"ry":3.289,"to":"lane","label":[56.543,91.009],"title":"Old Town","caption":"去豫园逛逛"},{"id":"awning","x":90.864,"y":51.535,"rx":6.914,"ry":3.728,"to":"bakery"},{"id":"trees","x":35.679,"y":60.526,"rx":3.704,"ry":9.211}],"motion":[{"type":"neonlights","at":[85.679,19.298],"size":1},{"type":"people","at":[45.062,80.044],"size":1.56,"count":4,"seconds":17,"end":[67.531,74.342]},{"type":"light","at":[79.753,28.728],"size":1.85},{"type":"light","at":[77.284,33.772],"size":1.37},{"type":"light","at":[82.593,33.553],"size":1.65},{"type":"light","at":[63.086,34.43],"size":0.97},{"type":"light","at":[67.16,57.018],"size":1.06},{"type":"light","at":[45.802,63.816],"size":1.13}],"more":["nanjing","bund","pearl"]}},"words":{"ferry":{"en":"ferry","zh":"渡轮","ex":"The ferry takes us across the river.","cn":"渡轮载我们过江。","ipa":"ˈferi"},"tower":{"en":"tower","zh":"塔","ex":"Look for the tower with two big pink balls.","cn":"找找有两个大粉球的那座塔。","ipa":"ˈtaʊə"},"clocktower":{"en":"clock tower","zh":"钟楼","ex":"Can you see the clock tower by the river?","cn":"你能看到江边的钟楼吗？","ipa":"ˈklɒk taʊə"},"river":{"en":"river","zh":"江","ex":"Boats move along the river.","cn":"船只沿江行驶。","ipa":"ˈrɪvə"},"tall":{"en":"skyscraper","zh":"摩天大楼","ex":"This tall skyscraper looks like a twist of ribbon.","cn":"这座摩天大楼像一条扭转的丝带。","ipa":"ˈskaɪskreɪpə"},"dome":{"en":"dome","zh":"穹顶","ex":"The roof looks like half a ball.","cn":"这个屋顶看起来像半个球。","ipa":"dəʊm"},"wheelhouse":{"en":"wheelhouse","zh":"驾驶舱","ex":"The captain is in the wheelhouse.","cn":"船长在驾驶舱里。","ipa":"ˈwiːlhaʊs"},"deck":{"en":"deck","zh":"甲板","ex":"We can sit on the top deck.","cn":"我们可以坐在上层甲板上。","ipa":"dek"},"ring":{"en":"lifebuoy","zh":"救生圈","ex":"Can you find an orange lifebuoy?","cn":"你能找到一个橙色的救生圈吗？","ipa":"ˈlaɪfbɔɪ"},"flag":{"en":"flag","zh":"旗帜","ex":"A red flag flies in the wind.","cn":"一面红旗在风中飘扬。","ipa":"flæɡ"},"stairs":{"en":"stairs","zh":"楼梯","ex":"The stairs lead to the upper deck.","cn":"楼梯通往上层甲板。","ipa":"steəz"},"bike":{"en":"bicycle","zh":"自行车","ex":"What colour is the bicycle?","cn":"自行车是什么颜色的？","ipa":"ˈbaɪsɪkəl"},"compass":{"en":"compass","zh":"罗盘","ex":"A compass helps us find north.","cn":"罗盘帮我们找到北方。","ipa":"ˈkʌmpəs"},"wheel":{"en":"steering wheel","zh":"舵轮","ex":"The captain turns the steering wheel.","cn":"船长转动舵轮。","ipa":"ˈstɪərɪŋ wiːl"},"window":{"en":"window","zh":"窗户","ex":"Look out of the window.","cn":"朝窗外看看。","ipa":"ˈwɪndəʊ"},"seat":{"en":"seat","zh":"座椅","ex":"This is the captain’s seat.","cn":"这是船长的座椅。","ipa":"siːt"},"screen":{"en":"screen","zh":"屏幕","ex":"A green line moves across the screen.","cn":"一条绿线扫过屏幕。","ipa":"skriːn"},"phone":{"en":"telephone","zh":"电话","ex":"The telephone is next to the screen.","cn":"电话就在屏幕旁。","ipa":"ˈtelɪfəʊn"},"needle":{"en":"needle","zh":"指针","ex":"Watch the red end of the needle.","cn":"看指针红色的那一端。","ipa":"ˈniːdəl"},"map":{"en":"map","zh":"地图","ex":"Find the blue river on the map.","cn":"在地图上找到蓝色的江。","ipa":"mæp"},"pencil":{"en":"pencil","zh":"铅笔","ex":"I can draw a line with my pencil.","cn":"我可以用铅笔画一条线。","ipa":"ˈpensəl"},"dial":{"en":"dial","zh":"刻度盘","ex":"There are little marks around the dial.","cn":"刻度盘边缘有细小的刻度。","ipa":"ˈdaɪəl"},"ship":{"en":"boat","zh":"小船","ex":"Can you spot a boat on the water?","cn":"你能找到水面上的小船吗？","ipa":"bəʊt"},"sphere":{"en":"sphere","zh":"球体","ex":"A sphere is round like a ball.","cn":"球体圆圆的，像一个皮球。","ipa":"sfɪə"},"lift":{"en":"lift","zh":"电梯","ex":"The lift takes us up the tower.","cn":"电梯带我们登上高塔。","ipa":"lɪft"},"bridge":{"en":"bridge","zh":"桥","ex":"People walk across the bridge.","cn":"人们从桥上走过。","ipa":"brɪdʒ"},"road":{"en":"road","zh":"马路","ex":"Cars travel along the road.","cn":"汽车沿着马路行驶。","ipa":"rəʊd"},"pond":{"en":"pond","zh":"池塘","ex":"What can you see by the pond?","cn":"池塘边有什么？","ipa":"pɒnd"},"floor":{"en":"glass floor","zh":"玻璃地板","ex":"I can see the street through the glass floor.","cn":"透过玻璃地板，我能看到街道。","ipa":"ɡlɑːs flɔː"},"binocs":{"en":"binoculars","zh":"双筒望远镜","ex":"The binoculars make things look closer.","cn":"用望远镜看，远处的东西仿佛就在眼前。","ipa":"bɪˈnɒkjələz"},"bag":{"en":"backpack","zh":"双肩包","ex":"The child has a red backpack.","cn":"孩子背着一个红色双肩包。","ipa":"ˈbækpæk"},"rail":{"en":"handrail","zh":"扶手","ex":"Hold on to the handrail.","cn":"扶好扶手。","ipa":"ˈhændreɪl"},"roof":{"en":"roof","zh":"屋顶","ex":"Look at the shape of the roof.","cn":"看看屋顶的形状。","ipa":"ruːf"},"clock":{"en":"clock","zh":"钟","ex":"What time does the clock show?","cn":"钟上显示几点？","ipa":"klɒk"},"lamp":{"en":"street lamp","zh":"路灯","ex":"The street lamp lights up at night.","cn":"路灯在夜里亮起来。","ipa":"ˈstriːt læmp"},"trees":{"en":"tree","zh":"树","ex":"Look at the green leaves on the tree.","cn":"看看树上绿色的叶子。","ipa":"triː"},"steps":{"en":"steps","zh":"台阶","ex":"Walk down the steps.","cn":"沿着台阶走下去。","ipa":"steps"},"bell":{"en":"bell","zh":"钟铃","ex":"Can you hear the bell ring?","cn":"你能听见钟声吗？","ipa":"bel"},"gear":{"en":"gear","zh":"齿轮","ex":"One gear turns another.","cn":"一个齿轮带动另一个齿轮。","ipa":"ɡɪə"},"face":{"en":"clock face","zh":"钟面","ex":"Two hands move around the clock face.","cn":"两根指针在钟面上转动。","ipa":"ˈklɒk feɪs"},"staircase":{"en":"spiral staircase","zh":"螺旋楼梯","ex":"The stairs go round and round.","cn":"楼梯一圈一圈地向上延伸。","ipa":"ˈspaɪrəl ˈsteəkeɪs"},"light":{"en":"lamp","zh":"灯","ex":"The lamp gives off a warm light.","cn":"灯发出温暖的光。","ipa":"læmp"},"teeth":{"en":"teeth","zh":"轮齿","ex":"The teeth of the two gears fit together.","cn":"两个齿轮的轮齿相互咬合。","ipa":"tiːθ"},"pend":{"en":"pendulum","zh":"钟摆","ex":"The pendulum swings from side to side.","cn":"钟摆左右摆动。","ipa":"ˈpendjələm"},"weights":{"en":"weight","zh":"重锤","ex":"A heavy weight hangs from the chain.","cn":"一只沉甸甸的重锤挂在链条上。","ipa":"weɪt"},"watch":{"en":"pocket watch","zh":"怀表","ex":"This little watch fits in a pocket.","cn":"这只小表可以装进口袋。","ipa":"ˈpɒkɪt wɒtʃ"},"glasses":{"en":"glasses","zh":"眼镜","ex":"My glasses are on the table.","cn":"我的眼镜在桌上。","ipa":"ˈɡlɑːsɪz"},"lane":{"en":"lane","zh":"小巷","ex":"Let’s walk down the narrow lane.","cn":"我们沿着这条小巷走吧。","ipa":"leɪn"},"shop":{"en":"shop","zh":"店铺","ex":"What can you buy in this shop?","cn":"在这家店里能买到什么？","ipa":"ʃɒp"},"lantern":{"en":"lantern","zh":"灯笼","ex":"A red lantern hangs outside.","cn":"外面挂着一盏红灯笼。","ipa":"ˈlæntən"},"teahouse":{"en":"teahouse","zh":"茶楼","ex":"The teahouse stands in the middle of the pond.","cn":"茶楼立在池塘中央。","ipa":"ˈtiːhaʊs"},"vase":{"en":"vase","zh":"花瓶","ex":"There are flowers in the vase.","cn":"花瓶里插着花。","ipa":"vɑːz"},"willow":{"en":"willow","zh":"柳树","ex":"The willow has long, thin leaves.","cn":"柳树的叶子细细长长的。","ipa":"ˈwɪləʊ"},"fish":{"en":"fish","zh":"鱼","ex":"A fish moves its tail as it swims.","cn":"鱼游泳时会摆动尾巴。","ipa":"fɪʃ"},"lotus":{"en":"lotus","zh":"荷花","ex":"The pink lotus grows in the pond.","cn":"粉色的荷花长在池塘里。","ipa":"ˈləʊtəs"},"leaf":{"en":"leaf","zh":"叶子","ex":"This leaf is big and round.","cn":"这片叶子又大又圆。","ipa":"liːf"},"bud":{"en":"bud","zh":"花苞","ex":"One day this bud will open.","cn":"总有一天，这个花苞会绽放。","ipa":"bʌd"},"rock":{"en":"rock","zh":"石头","ex":"Can you see a hole in the rock?","cn":"你能看到石头上的洞吗？","ipa":"rɒk"},"pot":{"en":"teapot","zh":"茶壶","ex":"The teapot has a curved handle.","cn":"茶壶有个弯弯的把手。","ipa":"ˈtiːpɒt"},"cup":{"en":"teacup","zh":"茶杯","ex":"There are blue flowers on the teacup.","cn":"茶杯上有蓝色的花纹。","ipa":"ˈtiːkʌp"},"cake":{"en":"cake","zh":"糕点","ex":"How many green cakes can you count?","cn":"你数到几块绿色的糕点？","ipa":"keɪk"},"tea":{"en":"tea leaves","zh":"茶叶","ex":"Tea leaves open up in hot water.","cn":"茶叶在热水里舒展开来。","ipa":"tiː liːvz"},"cook":{"en":"cook","zh":"厨师","ex":"The cook is making a dumpling.","cn":"厨师正在包一只小笼包。","ipa":"kʊk"},"basket":{"en":"steamer","zh":"蒸笼","ex":"The dumplings cook in a bamboo steamer.","cn":"小笼包在竹蒸笼里蒸熟。","ipa":"ˈstiːmə"},"roll":{"en":"rolling pin","zh":"擀面杖","ex":"Use a rolling pin to make the dough flat.","cn":"用擀面杖把面团擀平。","ipa":"ˈrəʊlɪŋ pɪn"},"skin":{"en":"wrapper","zh":"面皮","ex":"The thin wrapper holds the filling.","cn":"薄薄的面皮包着馅儿。","ipa":"ˈræpə"},"filling":{"en":"filling","zh":"馅料","ex":"Can you see the little green bits in the filling?","cn":"你看得见馅儿里绿色的小颗粒吗？","ipa":"ˈfɪlɪŋ"},"dumpling":{"en":"soup dumpling","zh":"小笼包","ex":"There is hot soup inside the dumpling.","cn":"小笼包里有热汤。","ipa":"suːp ˈdʌmplɪŋ"},"chopsticks":{"en":"chopsticks","zh":"筷子","ex":"I use two chopsticks to pick up a dumpling.","cn":"我用两根筷子夹起一只小笼包。","ipa":"ˈtʃɒpstɪks"},"spoon":{"en":"spoon","zh":"汤匙","ex":"Put the dumpling on a spoon.","cn":"把小笼包放在汤匙上。","ipa":"spuːn"},"vinegar":{"en":"vinegar","zh":"醋","ex":"Vinegar tastes sour.","cn":"醋尝起来酸酸的。","ipa":"ˈvɪnɪɡə"},"lid":{"en":"lid","zh":"盖子","ex":"Lift the lid to see what’s inside.","cn":"掀开盖子看看里面有什么。","ipa":"lɪd"},"soup":{"en":"soup","zh":"汤汁","ex":"The soup is still hot.","cn":"汤汁还烫着呢。","ipa":"suːp"},"ginger":{"en":"ginger","zh":"姜丝","ex":"Thin strips of ginger sit in the vinegar.","cn":"细细的姜丝浸在醋里。","ipa":"ˈdʒɪndʒə"},"tram":{"en":"trolley","zh":"铛铛车","ex":"Let’s ride the little red trolley.","cn":"我们坐红色铛铛车吧。","ipa":"ˈtrɒli"},"bakery":{"en":"bakery","zh":"糕点店","ex":"Look for the bakery with the red awning.","cn":"找找有红色遮阳篷的糕点店。","ipa":"ˈbeɪkəri"},"sign":{"en":"sign","zh":"标牌","ex":"The sign tells us the name of the street.","cn":"标牌上写着街道的名字。","ipa":"saɪn"},"bench":{"en":"bench","zh":"长椅","ex":"Let’s sit on the bench for a minute.","cn":"我们在长椅上坐一会儿吧。","ipa":"bentʃ"},"shopper":{"en":"shopper","zh":"顾客","ex":"Can you see a shopper with a bag?","cn":"你能找到一个提着袋子的顾客吗？","ipa":"ˈʃɒpə"},"street":{"en":"street","zh":"街道","ex":"Follow this street to the Bund.","cn":"沿着这条街走到外滩。","ipa":"striːt"},"awning":{"en":"awning","zh":"遮阳篷","ex":"The red awning keeps the sun out.","cn":"红色遮阳篷挡住了阳光。","ipa":"ˈɔːnɪŋ"},"mooncake":{"en":"mooncake","zh":"月饼","ex":"This mooncake has meat inside.","cn":"这只月饼里面是肉馅。","ipa":"ˈmuːnkeɪk"},"box":{"en":"gift box","zh":"礼盒","ex":"Let’s take a gift box home.","cn":"我们带一盒礼物回家吧。","ipa":"ˈɡɪft bɒks"},"crust":{"en":"crust","zh":"酥皮","ex":"The crust breaks into tiny flakes.","cn":"酥皮一碰就碎成小片。","ipa":"krʌst"},"shoppingbag":{"en":"shopping bag","zh":"购物袋","ex":"What’s in the shopping bag?","cn":"购物袋里装着什么？","ipa":"ˈʃɒpɪŋ bæɡ"},"driver":{"en":"driver","zh":"司机","ex":"The driver sits at the front.","cn":"司机坐在前面。","ipa":"ˈdraɪvə"},"tyre":{"en":"tyre","zh":"轮胎","ex":"The black tyre goes round the wheel.","cn":"黑色轮胎套在车轮上。","ipa":"ˈtaɪə"},"cap":{"en":"cap","zh":"鸭舌帽","ex":"The boy has a red cap.","cn":"男孩有一顶红色鸭舌帽。","ipa":"kæp"},"brass":{"en":"bell","zh":"铃铛","ex":"The little bell goes ding, ding!","cn":"小铃铛叮叮响！","ipa":"bel"},"oven":{"en":"oven","zh":"烤箱","ex":"The mooncakes go into the hot oven.","cn":"月饼送进了热烤箱。","ipa":"ˈʌvən"},"baker":{"en":"baker","zh":"糕点师","ex":"The baker puts the cakes on a tray.","cn":"糕点师把糕点放在托盘上。","ipa":"ˈbeɪkə"},"tongs":{"en":"tongs","zh":"夹子","ex":"Pick up a mooncake with the tongs.","cn":"用夹子夹起一只月饼。","ipa":"tɒŋz"},"meat":{"en":"meat","zh":"肉","ex":"The meat is in the middle.","cn":"肉馅在正中间。","ipa":"miːt"},"postcard":{"en":"postcard","zh":"明信片","ex":"I can see Shanghai on this postcard.","cn":"我能在这张明信片上看到上海。","ipa":"ˈpəʊstkɑːd"},"ribbon":{"en":"ribbon","zh":"丝带","ex":"Tie the ribbon around the box.","cn":"把丝带系在盒子上。","ipa":"ˈrɪbən"},"crumb":{"en":"crumbs","zh":"碎屑","ex":"There are crumbs on the plate.","cn":"盘子上有些酥皮碎屑。","ipa":"krʌmz"},"fork":{"en":"fork","zh":"叉子","ex":"The little fork has two points.","cn":"小叉子有两个尖。","ipa":"fɔːk"},"camera":{"en":"camera","zh":"相机","ex":"Can you take a photo of the tower?","cn":"你能给那座塔拍张照片吗？","ipa":"ˈkæmərə"},"neon":{"en":"neon sign","zh":"霓虹招牌","ex":"The neon sign lights up at night.","cn":"霓虹招牌在夜里亮起来。","ipa":"ˈniːɒn saɪn"},"hotel":{"en":"hotel","zh":"饭店（酒店）","ex":"The hotel has a green roof.","cn":"饭店有一个绿色屋顶。","ipa":"həʊˈtel"}},"tour":["home","ferry","cabin","compass","pearl","sky","bund","nanjing","trolley","bakery","mooncake","lights","lane","kitchen","buns","soup"]};
+const I={"home":"plates/home.webp","ferry":"plates/ferry.webp","cabin":"plates/cabin.webp","compass":"plates/compass.webp","pearl":"plates/pearl.webp","sky":"plates/sky.webp","bund":"plates/bund.webp","clock":"plates/clock.webp","gears":"plates/gears.webp","lane":"plates/lane.webp","pond":"plates/pond.webp","lotus":"plates/lotus.webp","tea":"plates/tea.webp","kitchen":"plates/kitchen.webp","buns":"plates/buns.webp","soup":"plates/soup.webp","nanjing":"plates/nanjing.webp","trolley":"plates/trolley.webp","bakery":"plates/bakery.webp","mooncake":"plates/mooncake.webp","lights":"plates/lights.webp"};
+const A={"phome":"audio/phome.mp3","fhome":"audio/fhome.mp3","pferry":"audio/pferry.mp3","fferry":"audio/fferry.mp3","pcabin":"audio/pcabin.mp3","fcabin":"audio/fcabin.mp3","pcompass":"audio/pcompass.mp3","fcompass":"audio/fcompass.mp3","ppearl":"audio/ppearl.mp3","fpearl":"audio/fpearl.mp3","psky":"audio/psky.mp3","fsky":"audio/fsky.mp3","pbund":"audio/pbund.mp3","fbund":"audio/fbund.mp3","pclock":"audio/pclock.mp3","fclock":"audio/fclock.mp3","pgears":"audio/pgears.mp3","fgears":"audio/fgears.mp3","plane":"audio/plane.mp3","flane":"audio/flane.mp3","ppond":"audio/ppond.mp3","fpond":"audio/fpond.mp3","plotus":"audio/plotus.mp3","flotus":"audio/flotus.mp3","ptea":"audio/ptea.mp3","ftea":"audio/ftea.mp3","pkitchen":"audio/pkitchen.mp3","fkitchen":"audio/fkitchen.mp3","pbuns":"audio/pbuns.mp3","fbuns":"audio/fbuns.mp3","psoup":"audio/psoup.mp3","fsoup":"audio/fsoup.mp3","pnanjing":"audio/pnanjing.mp3","fnanjing":"audio/fnanjing.mp3","ptrolley":"audio/ptrolley.mp3","ftrolley":"audio/ftrolley.mp3","pbakery":"audio/pbakery.mp3","fbakery":"audio/fbakery.mp3","pmooncake":"audio/pmooncake.mp3","fmooncake":"audio/fmooncake.mp3","plights":"audio/plights.mp3","flights":"audio/flights.mp3","wferry":"audio/wferry.mp3","sferry":"audio/sferry.mp3","wtower":"audio/wtower.mp3","stower":"audio/stower.mp3","wclocktower":"audio/wclocktower.mp3","sclocktower":"audio/sclocktower.mp3","wriver":"audio/wriver.mp3","sriver":"audio/sriver.mp3","wtall":"audio/wtall.mp3","stall":"audio/stall.mp3","wdome":"audio/wdome.mp3","sdome":"audio/sdome.mp3","wwheelhouse":"audio/wwheelhouse.mp3","swheelhouse":"audio/swheelhouse.mp3","wdeck":"audio/wdeck.mp3","sdeck":"audio/sdeck.mp3","wring":"audio/wring.mp3","sring":"audio/sring.mp3","wflag":"audio/wflag.mp3","sflag":"audio/sflag.mp3","wstairs":"audio/wstairs.mp3","sstairs":"audio/sstairs.mp3","wbike":"audio/wbike.mp3","sbike":"audio/sbike.mp3","wcompass":"audio/wcompass.mp3","scompass":"audio/scompass.mp3","wwheel":"audio/wwheel.mp3","swheel":"audio/swheel.mp3","wwindow":"audio/wwindow.mp3","swindow":"audio/swindow.mp3","wseat":"audio/wseat.mp3","sseat":"audio/sseat.mp3","wscreen":"audio/wscreen.mp3","sscreen":"audio/sscreen.mp3","wphone":"audio/wphone.mp3","sphone":"audio/sphone.mp3","wneedle":"audio/wneedle.mp3","sneedle":"audio/sneedle.mp3","wmap":"audio/wmap.mp3","smap":"audio/smap.mp3","wpencil":"audio/wpencil.mp3","spencil":"audio/spencil.mp3","wdial":"audio/wdial.mp3","sdial":"audio/sdial.mp3","wship":"audio/wship.mp3","sship":"audio/sship.mp3","wsphere":"audio/wsphere.mp3","ssphere":"audio/ssphere.mp3","wlift":"audio/wlift.mp3","slift":"audio/slift.mp3","wbridge":"audio/wbridge.mp3","sbridge":"audio/sbridge.mp3","wroad":"audio/wroad.mp3","sroad":"audio/sroad.mp3","wpond":"audio/wpond.mp3","spond":"audio/spond.mp3","wfloor":"audio/wfloor.mp3","sfloor":"audio/sfloor.mp3","wbinocs":"audio/wbinocs.mp3","sbinocs":"audio/sbinocs.mp3","wbag":"audio/wbag.mp3","sbag":"audio/sbag.mp3","wrail":"audio/wrail.mp3","srail":"audio/srail.mp3","wroof":"audio/wroof.mp3","sroof":"audio/sroof.mp3","wclock":"audio/wclock.mp3","sclock":"audio/sclock.mp3","wlamp":"audio/wlamp.mp3","slamp":"audio/slamp.mp3","wtrees":"audio/wtrees.mp3","strees":"audio/strees.mp3","wsteps":"audio/wsteps.mp3","ssteps":"audio/ssteps.mp3","wbell":"audio/wbell.mp3","sbell":"audio/sbell.mp3","wgear":"audio/wgear.mp3","sgear":"audio/sgear.mp3","wface":"audio/wface.mp3","sface":"audio/sface.mp3","wstaircase":"audio/wstaircase.mp3","sstaircase":"audio/sstaircase.mp3","wlight":"audio/wlight.mp3","slight":"audio/slight.mp3","wteeth":"audio/wteeth.mp3","steeth":"audio/steeth.mp3","wpend":"audio/wpend.mp3","spend":"audio/spend.mp3","wweights":"audio/wweights.mp3","sweights":"audio/sweights.mp3","wwatch":"audio/wwatch.mp3","swatch":"audio/swatch.mp3","wglasses":"audio/wglasses.mp3","sglasses":"audio/sglasses.mp3","wlane":"audio/wlane.mp3","slane":"audio/slane.mp3","wshop":"audio/wshop.mp3","sshop":"audio/sshop.mp3","wlantern":"audio/wlantern.mp3","slantern":"audio/slantern.mp3","wteahouse":"audio/wteahouse.mp3","steahouse":"audio/steahouse.mp3","wvase":"audio/wvase.mp3","svase":"audio/svase.mp3","wwillow":"audio/wwillow.mp3","swillow":"audio/swillow.mp3","wfish":"audio/wfish.mp3","sfish":"audio/sfish.mp3","wlotus":"audio/wlotus.mp3","slotus":"audio/slotus.mp3","wleaf":"audio/wleaf.mp3","sleaf":"audio/sleaf.mp3","wbud":"audio/wbud.mp3","sbud":"audio/sbud.mp3","wrock":"audio/wrock.mp3","srock":"audio/srock.mp3","wpot":"audio/wpot.mp3","spot":"audio/spot.mp3","wcup":"audio/wcup.mp3","scup":"audio/scup.mp3","wcake":"audio/wcake.mp3","scake":"audio/scake.mp3","wtea":"audio/wtea.mp3","stea":"audio/stea.mp3","wcook":"audio/wcook.mp3","scook":"audio/scook.mp3","wbasket":"audio/wbasket.mp3","sbasket":"audio/sbasket.mp3","wroll":"audio/wroll.mp3","sroll":"audio/sroll.mp3","wskin":"audio/wskin.mp3","sskin":"audio/sskin.mp3","wfilling":"audio/wfilling.mp3","sfilling":"audio/sfilling.mp3","wdumpling":"audio/wdumpling.mp3","sdumpling":"audio/sdumpling.mp3","wchopsticks":"audio/wchopsticks.mp3","schopsticks":"audio/schopsticks.mp3","wspoon":"audio/wspoon.mp3","sspoon":"audio/sspoon.mp3","wvinegar":"audio/wvinegar.mp3","svinegar":"audio/svinegar.mp3","wlid":"audio/wlid.mp3","slid":"audio/slid.mp3","wsoup":"audio/wsoup.mp3","ssoup":"audio/ssoup.mp3","wginger":"audio/wginger.mp3","sginger":"audio/sginger.mp3","wtram":"audio/wtram.mp3","stram":"audio/stram.mp3","wbakery":"audio/wbakery.mp3","sbakery":"audio/sbakery.mp3","wsign":"audio/wsign.mp3","ssign":"audio/ssign.mp3","wbench":"audio/wbench.mp3","sbench":"audio/sbench.mp3","wshopper":"audio/wshopper.mp3","sshopper":"audio/sshopper.mp3","wstreet":"audio/wstreet.mp3","sstreet":"audio/sstreet.mp3","wawning":"audio/wawning.mp3","sawning":"audio/sawning.mp3","wmooncake":"audio/wmooncake.mp3","smooncake":"audio/smooncake.mp3","wbox":"audio/wbox.mp3","sbox":"audio/sbox.mp3","wcrust":"audio/wcrust.mp3","scrust":"audio/scrust.mp3","wshoppingbag":"audio/wshoppingbag.mp3","sshoppingbag":"audio/sshoppingbag.mp3","wdriver":"audio/wdriver.mp3","sdriver":"audio/sdriver.mp3","wtyre":"audio/wtyre.mp3","styre":"audio/styre.mp3","wcap":"audio/wcap.mp3","scap":"audio/scap.mp3","wbrass":"audio/wbrass.mp3","sbrass":"audio/sbrass.mp3","woven":"audio/woven.mp3","soven":"audio/soven.mp3","wbaker":"audio/wbaker.mp3","sbaker":"audio/sbaker.mp3","wtongs":"audio/wtongs.mp3","stongs":"audio/stongs.mp3","wmeat":"audio/wmeat.mp3","smeat":"audio/smeat.mp3","wpostcard":"audio/wpostcard.mp3","spostcard":"audio/spostcard.mp3","wribbon":"audio/wribbon.mp3","sribbon":"audio/sribbon.mp3","wcrumb":"audio/wcrumb.mp3","scrumb":"audio/scrumb.mp3","wfork":"audio/wfork.mp3","sfork":"audio/sfork.mp3","wcamera":"audio/wcamera.mp3","scamera":"audio/scamera.mp3","wneon":"audio/wneon.mp3","sneon":"audio/sneon.mp3","whotel":"audio/whotel.mp3","shotel":"audio/shotel.mp3"};
+
+const art={
+prev:'<path d="m14.5 5-7 7 7 7"/>',
+next:'<path d="m9.5 5 7 7-7 7"/>',
+arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+cross:'<path d="m6 6 12 12M6 18 18 6"/>',
+right:'<path d="M6 18 18 6M7 6h11v11"/>',
+home:'<path d="m3 11 9-8 9 8m-16-2v11h5v-6h4v6h5V9"/>',
+audio:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+check:'<path d="m4 12 5 5L20 6"/>',
+ears:'<path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="8" rx="2"/><rect x="16" y="12" width="5" height="8" rx="2"/>',
+book:'<path d="M12 6c-3-2-6-2-10-2v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14"/>',
+max:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/>',
+min:'<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5m-16 0h5v5"/>',
+star:'<path d="m12 2 3 6.6 7 .9-5.2 5 .98 7-5.8-3.4-5.8 3.4.98-7L2 9.5l7-.9Z"/>',
+plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',
+pin:'<path d="M12 22C9 18 4 13 4 9a8 8 0 1 1 16 0c0 4-5 9-8 13Z"/><circle cx="12" cy="9" r="2.7"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M11 11h1v5m-1 0h2m-1-9v.3"/>',
+search:'<circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5 5"/>',
+map:'<path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15M15 6v15"/>',
+eye:'<path d="M1.5 12Q12-3 22.5 12 12 27 1.5 12Z"/><circle cx="12" cy="12" r="3.3"/>',
+};
+function ic(n){return `<svg class="ico ${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art[n]||art.right}</svg>`}
+
+'use strict';
+const {meta:M,pages:P,words:W,tour:route}=BOOK;
+const thumbnails={};const storageKey='place_atlas_'+M.key+'_';
+const spots={},anchors={},short=k=>P[k].short||P[k].en;
+for(const [k,v] of Object.entries(P)){
+ spots[k]=v.spots;
+ anchors[k]=v.spots.filter(a=>a.label).map(a=>[a.id,...a.label,a.title||(a.to?short(a.to):''),a.caption||(a.to?P[a.to].zh:''),a.to]);
+ v.more=v.more||[...new Set(v.spots.map(a=>a.to).filter(Boolean))].slice(0,3)
+}
+
+const $=id=>document.getElementById(id),$$=s=>Array.from(document.querySelectorAll(s)),mini=()=>matchMedia('(max-width:740px) and (orientation:portrait), (max-width:590px)').matches;
+const btn=(a,t='',i='',title='',cls='')=>`<button type="button" data-action="${a}" class="${cls}" ${title?`title="${title}" aria-label="${title}"`:''}>${i?ic(i):''}${t}</button>`;
+const iconBtn=(a,i,title,cls='')=>btn(a,'',i,title,'sq '+cls);
+let current='home',trail=['home'],pos=0,mode='explore',selected='',seen=new Set(),saved=new Set(),q=null,menu='',timer=0,played='',audioEl=new Audio(),noticeTimer=0,menuFilter='',bookTab='all';
+try{saved=new Set(JSON.parse(localStorage.getItem(storageKey+'saved')||'[]'));seen=new Set(JSON.parse(localStorage.getItem(storageKey+'seen')||'[]'))}catch{}
+const persist=()=>{try{localStorage.setItem(storageKey+'saved',JSON.stringify([...saved]));localStorage.setItem(storageKey+'seen',JSON.stringify([...seen]))}catch{}};
+function toast(txt){$('notice').innerText=txt;$('notice').className='on';clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').className='',2000)}
+let voiceToken=0;
+function stop(){
+ ++voiceToken;clearTimeout(timer);audioEl.onended=null;audioEl.pause();
+ window.speechSynthesis?.cancel();played='';$$('.speaking').forEach(n=>n.classList.remove('speaking'))
+}
+function play(k,then){
+ stop();let stamp=voiceToken;played=k;
+ $$('[data-action="play:'+k+'"]').forEach(n=>n.classList.add('speaking'));
+ let v='ws'.includes(k[0])?W[k.slice(1)]:P[k.slice(1)],txt='wp'.includes(k[0])?v?.en:v?.ex;
+ let done=()=>{if(stamp!==voiceToken)return;played='';$$('.speaking').forEach(n=>n.classList.remove('speaking'));if(then)timer=setTimeout(then,280)};
+ function read(){
+  if(stamp!==voiceToken)return;
+  if(!txt||!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast('当前浏览器没有可用的英文语音');done();return}
+  let utterance=new SpeechSynthesisUtterance(txt);
+  utterance.lang=M.voice;utterance.rate=.88;
+  const available=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===M.voice.toLowerCase());
+  let preferred=available.find(v=>v.localService)||available[0];if(preferred)utterance.voice=preferred;
+  utterance.onend=done;utterance.onerror=()=>{if(stamp===voiceToken){toast('请检查设备的英文语音');done()}};
+  speechSynthesis.speak(utterance);
+ }
+ if(!A[k])return read();
+ audioEl.src=A[k];audioEl.onended=done;audioEl.play().catch(e=>{if(e.name!=='AbortError')read()})
+}
+function currentWords(){return spots[current].map(a=>a.id)}
+const spot=id=>spots[current].find(s=>s.id===id);
+function header(){
+ $('nav').innerHTML=iconBtn('back','prev','后退')+iconBtn('forward','next','前进')+iconBtn('home','home',M.zh+'首页');
+ $('nav').children[0].disabled=pos===0&&!selected&&mode==='explore';$('nav').children[1].disabled=pos===trail.length-1;
+ let start=pos,used=0;
+ for(let i=pos;i>=0;i--){used+=short(trail[i]).length+3;if(used>(window.innerWidth<1080?31:42)&&i!==pos)break;start=i;if(trail[i]==='home')break}
+ $('crumb').innerHTML=(start>0?btn('history','…','','查看探索路径')+'<em>/</em>':'')+trail.slice(start,pos+1).map((k,i)=>(i?'<em>/</em>':'')+btn('step:'+(start+i),short(k),'',P[k].zh,start+i===pos?'here':'')).join('');
+ $('go').innerHTML=ic('arrow');
+ $('tools').innerHTML=tourBtn()+btn('vocab','<span>图中词汇</span>','book','图中词汇',mode==='word'?'active':'')+iconBtn('quiz','ears','听音找物', mode==='quiz'?'active':'')+iconBtn('motion',Motion.active?'motion':'still',Motion.active?'暂停画面动作':'开启画面动作','ambience')+iconBtn('full',document.fullscreenElement?'min':'max','切换全屏')+iconBtn('sources','info','使用说明与出处');
+if(liveReady)$('tools').insertAdjacentHTML('afterbegin',btn('live',live?'实时已开':'实时探索','','实时绘图',live?'active':''));$('paper').dataset.place=current;$('paper').dataset.mode=mode;
+}
+function switchTo(k,log=true,origin){
+ if(!Object.prototype.hasOwnProperty.call(P,k))return;
+ const change=k!==current;stop();closeMenu();q=null;
+ if(log&&change){trail.length=pos+1;trail.push(k);pos++}
+ const land=takeOff(k,log,origin);
+ Motion.mount('');
+ current=k;mode='explore';selected='';document.title=short(k)+' · '+P[k].zh+'｜探索图鉴';
+ $('drawing').innerHTML=`<img src="${I[k]}" alt="${P[k].zh}，可交互的场景插画" draggable="false">`;
+
+ render();
+ Motion.mount(k);if(land)land();
+ if(mini())window.scrollTo(0,0);
+ if(location.protocol.startsWith('http')||location.hash){
+   let fragment=k==='home'?'':'#'+k;
+   if(location.hash!==fragment)try{history.replaceState(null,'',location.pathname+location.search+fragment)}catch{}
+ }
+}
+const sound=(k,title)=>iconBtn('play:'+k,'audio',title||'听英文发音','sound');
+function title(){
+ const p=P[current];$('title').innerHTML=`<h1 lang="en" style="font-size:${mini()?'':Math.min(3.25,69/p.en.length)+'cqw'}">${p.en}</h1>${sound('p'+current,'听标题 · '+p.zh)}`
+}
+function destinations(){
+ if(!P[current].more.length)return '';
+ return `<section><h2>${current==='home'?(M.kind==='country'?'Around the country':M.kind==='region'?'Explore the region':'Explore the city'):'Explore further'}</h2><div class="related">${P[current].more.map(k=>btn('dest:'+k,`<span>${short(k)}</span><small>${P[k].zh}</small>${ic('right')}`)).join('')}</div></section>`
+}
+function words(){
+ return `<section class="words"><h2>Picture words ${btn('vocab','全部 '+currentWords().length+ic('next'),'','','more')}</h2>${currentWords().slice(0,3).map(id=>wordRow(id)).join('')}</section>`
+}
+function wordRow(id){
+ let w=W[id],s=spot(id);
+ return btn('word:'+id,`${thumb(s)}<span>${w.en}</span><small>${w.zh}</small>${ic('audio')}`,'',w.en+' · '+w.zh,'wrow')
+}
+function thumb(s,ratio=1.3,k=current){
+ if(!s)return '';
+ if(k==='home'&&s.id==='tower'&&ratio<2){s={...s,x:68.66,y:39.8,rx:3.45,ry:5}}
+ if(k==='home'&&s.id==='clocktower'&&ratio<2){s={...s,x:57.5,y:65,rx:3.3,ry:6}}
+ let wide=ratio>2,sc=100/Math.max(8,s.rx*2*ratio,s.ry*2*ratio*(wide?1:.59)),sy=sc*(wide?1.78:1.03);
+ const offset=(v,a)=>a<=1?50:Math.max(0,Math.min(100,(a*v-50)/(a-1)));
+ return `<span class="${wide?'photo':'thumb'}" style="background-image:url('${thumbnails[k]||I[k]}');background-size:${100*sc}% auto;background-position:${offset(s.x,sc)}% ${offset(s.y,sy)}%"></span>`
+}
+function listen(){return btn('quiz',`<span>Listen &amp; find</span><small>听音找物</small>${ic('arrow')}`,'ears','','listen')}
+function story(){
+ let p=P[current];return `<section class="story"><p lang="en">${p.ex.replace(/ (\S+)$/,' $1')} ${sound('f'+current,'听英文介绍')}</p><div>${p.cn}</div></section>`
+}
+function side(){
+ let html='';
+ if(q)html=quizPanel();
+ else if(selected)html=wordPanel();
+ else if(mode==='word')html=`<section id="vlist"><h2>Picture words ${iconBtn('vocab','cross','返回探索')}</h2>${currentWords().map(wordRow).join('')}</section>${listen()}`;
+ else html=story()+destinations()+words()+listen();
+ $('side').innerHTML=html;
+}
+function wordPanel(){
+ const w=W[selected],s=spot(selected);let ix=currentWords().indexOf(selected);
+ return `<div class="lex"><div class="lexBack">${btn('clear','返回','prev')}${iconBtn('save:'+selected,'star',saved.has(selected)?'取消收藏':'收藏单词',saved.has(selected)?'saved':'')}</div>
+ ${thumb(s,2.32)}
+ <div class="entry"><h3>${w.en}</h3>${sound('w'+selected)}</div><div class="phon">${w.ipa?"/"+w.ipa+"/":""} <span>${w.zh}</span></div>
+ <div class="example"><p>${w.ex} ${sound('s'+selected,'听例句')}</p>${w.cn}</div>
+ ${s.to?btn('dest:'+s.to,`探索${P[s.to].zh} ${ic('arrow')}`,'','','openObj'):''}
+ <div class="lexNext">${iconBtn('wordprev','prev','上个词')}<span>${ix+1} / ${currentWords().length}</span>${iconBtn('wordnext','next','下个词')}</div></div>`
+}
+let chimeBus;
+function ringBell(){
+ try{
+ const bus=chimeBus||(chimeBus=new (window.AudioContext||window.webkitAudioContext)());
+ if(bus.state==='suspended')bus.resume();
+ for(const delta of [0,.34])for(const [hz,level] of [[976,.042],[1926,.019],[2746,.005],[4001,.002]]){
+ let note=bus.createOscillator(),gain=bus.createGain(),time=bus.currentTime+delta;
+ note.frequency.value=hz*(delta===0?1:1.013);
+ note.connect(gain);gain.connect(bus.destination);
+ gain.gain.setValueAtTime(.00001,time);gain.gain.linearRampToValueAtTime(level,time+.006);
+ gain.gain.exponentialRampToValueAtTime(.00001,time+1.18);note.start(time);note.stop(time+1.22)
+ }
+ }catch{}
+}
+function word(id){
+ if(!spot(id))return;
+ closeMenu();if(q){answer(id);return}
+ selected=id;seen.add(id);persist();render();play('w'+id,()=>play('s'+id,id==='brass'?ringBell:undefined));
+ if(mini())$('side').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+function render(){
+ header();title();side();pins();$('quiz').hidden=true;
+}
+const shape=(s)=>`left:${s.x}%;top:${s.y}%;width:${2*s.rx}%;height:${2*s.ry}%`;
+function pins(){
+ let spotsHere=spots[current],html='',links='',labels=[];
+ if(!selected&&!q&&mode==='explore')labels=(anchors[current]||[]);
+ if(!q&&!selected&&mode==='word')labels=wordLabels(spotsHere);
+ for(let s of [...spotsHere].sort((a,b)=>b.rx*b.ry-a.rx*a.ry)){
+ let dest= q?'ans:'+s.id:mode==='word'||!s.to||selected?'word:'+s.id:'dest:'+s.to;
+ let active=selected===s.id||q?.hit===s.id;
+ let mapped=labels.find(a=>a[0]===s.id);
+ let tag=q?'找一找，位置 '+(spotsHere.indexOf(s)+1):dest.startsWith('dest')?P[s.to].zh+' · '+short(s.to):W[s.id].en+' · '+W[s.id].zh;
+ let dot=!mapped&&!selected&&(!q||q.list.includes(s.id));
+ if(q&&!q.list.includes(s.id))continue;
+ html+=`<button data-id="${s.id}" style="${shape(s)}" aria-label="${tag}" data-action="${dest}" class="area ${mapped?'mapped':''} ${active?'marked':''} ${q?.bad===s.id?'wrong':''} ${q&&q.hint&&q.key===s.id?'helping':''}">${dot?'<b></b>':''}${!q&&!active&&!mapped?`<span>${tag}</span>`:''}</button>`;
+ }
+ labels.forEach(([id,x,y,en,cn,to],i)=>{
+ let s=spot(id);if(!s)return;
+ let fromLeft=x<s.x?1:-1,offset=Math.min(Math.abs(x-s.x)*.48,6)*fromLeft;
+ let a=x*10,b=y*5.628,c=s.x*10,d=s.y*5.628;
+ links+=`<g data-link="${id}"><path d="M${a} ${b}H${(x+offset)*10}L${c} ${d}"/><circle cx="${c}" cy="${d}" r="3.3"/></g>`;
+ let txt=en||W[id].en;
+ html+=`<button data-id="${id}" class="anno ${en?'isPlace':''} ${current==='home'&&i===0?'intro':''}" style="left:${x}%;top:${y}%" data-action="${to?'dest:'+to:'word:'+id}"><span>${txt}${to?ic('right'):ic('audio')}</span><small>${cn||W[id].zh}</small></button>`
+ });
+ $('pins').innerHTML=html;$('wires').innerHTML=links;if(current===$('paper').dataset.place)Motion.sync();
+}
+function wordLabels(arr){
+ let placed=[],candidates=[];
+ for(let s of arr){
+ let width=Math.max(9.6,4+W[s.id].en.length*.8),best=null;
+ for(let r of [11,16,22,30])for(let [vx,vy] of [[0,-1],[0,1],[-1,.35],[1,.45],[-.9,-.8],[.9,-.85]]){
+ let x=Math.min(99-width/2,Math.max(30+width/2,s.x+vx*r)),y=Math.max(7,Math.min(93,s.y+vy*r));
+ let cost=Math.hypot((x-s.x)*1.6,y-s.y);
+ for(let other of arr)if(Math.abs(other.x-x)<width/2+2.5&&Math.abs(other.y-y)<7)cost+=80;
+ for(let p of placed)if(Math.abs(x-p.x)<(p.width+width)/2+1.5&&Math.abs(y-p.y)<11)cost+=500;
+ if(!best||best.cost>cost)best={x,y,cost,width}
+ }
+ if(best.cost<500){placed.push(best);candidates.push([s.id,best.x,best.y])}
+ }
+ return candidates
+}
+
+// Animated plates. All scenery is laid out in the same 810 × 456 projection.
+// Characters, vehicles, water, escapements and weather are drawn independently.
+const Motion=(()=>{
+const S=Math.sin,C=Math.cos,PI=Math.PI,T=2*PI,ink='#4b443a',ivory='#fbf5e8',gold='#e7c37f',
+ clip01=x=>Math.max(0,Math.min(1,x)),fract=x=>x-Math.floor(x),fade=(x,f=.11)=>clip01(Math.min(x,1-x)/f);
+let c,cv,im,t=0,clockTime=0,scene='',last=0,raf=0,targets={},levers={},delay=0;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let run=!reduced.matches;
+function p(data,f,s=ink,w=.55){
+ let path=typeof data==='string'?new Path2D(data):data;
+ if(f){c.fillStyle=f;c.fill(path,'evenodd')}if(s&&w){c.strokeStyle=s;c.lineWidth=w;c.stroke(path)}
+}
+function line(d,s=ink,w=.55){p(d,null,s,w)}
+function poly(pts,f,s,w){p('M'+pts.join('L')+'Z',f,s,w)}
+function ell(x,y,rx,ry,f,s,w,a=0){let a1=new Path2D();a1.ellipse(x,y,rx,ry,a,0,T);p(a1,f,s,w)}
+function seg(x,y,x1,y1,color,w){line('M'+x+' '+y+'L'+x1+' '+y1,color,w)}
+function stack(x=0,y=0,z=1,b=z,alpha=1){c.save();c.translate(x,y);c.scale(z,b);c.globalAlpha*=clip01(alpha)}
+function pop(){c.restore()}
+function cut(path){c.save();c.clip(new Path2D(path))}
+function front(path){cut(path);c.drawImage(im,0,0,810,456);pop()}
+function glow(x,y,r,col,alpha=1){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');stack(x,y,1,1,alpha);ell(0,0,r,r,g,null);pop()}
+function grad(x,y,xx,yy,...colors){let g=c.createLinearGradient(x,y,xx,yy);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+function rnd(i){return fract(S(i*12.398+1)*365.27)}
+function track(key,x,y,opacity=1){
+ if(mode!=='explore'||selected||q)return;const el=targets[key];if(!el)return;
+ if(!el.node.isConnected)bind();
+ const h=targets[key];if(!h)return;
+ // Keep moving hit areas, word anchors and connecting lines on the same point.
+ const u=x/8.1,v=y/4.56;
+ h.node.setAttribute('data-moving','');
+ h.node.style.left=u+'%';h.node.style.top=v+'%';
+ if(key==="ferry"&&current==="home"){
+    let w=(.69+.66*clip01((x-462)/378));
+    h.node.style.width=14.7*w+"%";h.node.style.height=11*w+"%";
+   }
+   h.node.style.opacity=opacity;h.node.style.pointerEvents=opacity<.16?'none':'auto';
+ if(h.link){
+ const X=u*10,Y=v*5.628;
+ h.link.firstChild.setAttribute('d',h.prefix+'L'+X+' '+Y);
+ h.link.lastChild.setAttribute('cx',X);h.link.lastChild.setAttribute('cy',Y);h.link.style.opacity=opacity
+ }
+ levers[key]=[u,v]
+}
+function bind(){
+ targets={};
+ for(let n of $$('#pins .area')){
+ let key=n.dataset.id,link=$('wires').querySelector('[data-link="'+key+'"]');
+ targets[key]={node:n,link,label:$('pins').querySelector('.anno[data-id="'+key+'"]'),prefix:link?.firstChild.getAttribute('d').split('L')[0]}
+ }
+}
+const wool=['#af7461','#7c918a','#65737a','#b59972','#e6d5b6','#817670','#566571','#b39c89'];
+function walker(x,y,h,phase,kind=0,direction=1,a=1,guard=false){
+ // Two articulated legs in alternating stance/swing, opposed arm swing and head bob.
+ const coat=guard?'#b74839':wool[kind%8],leg=guard?'#373a3b':'#655e55',s=S(phase),bob=-.42*s*s;
+ stack(x,y,h/22*direction,h/22,a);
+ ell(.2,.2,4.4,1.1,'#41342232',null);
+ function limb(j){
+ let k=s*j,m=Math.max(C(phase)*j,0),dx=k*(guard?4.7:3.8),dy=-1.05-m*1.55;
+ let knee=dx*.53+1.5*m;
+ let d='M0 '+(-9+bob)+' L'+knee+' '+(-5-m*.9)+' L'+dx+' '+dy;
+ line(d,ink,1.8);line(d,leg,1.05);seg(dx-.22,dy,dx+1.5,dy+.2,ink,1.15)
+ }
+ limb(-1);limb(1);
+ stack(0,bob);
+ let elbow=-s*2.1;
+ seg(-.3,-15.7,-elbow*1.9,-9.7,ink,1.8);
+ p(kind%3==0&&!guard?'M-1-17Q-3-16-2.4-12L-3.6-6Q0-5 3.3-6L2.2-12Q3-17-1-17Z':'M-1-17Q-3-16-2.3-13L-2.6-8.8 2.7-8.8 2.2-14Q2.4-17-1-17Z',coat,ink,.8);
+ ell(.15,-18.9,1.8,2.1,kind%4?'#efcfac':'#b68362',ink,.6);
+ if(guard){
+ p('M-2-18Q-3-24 0-24Q3-24 2-18Z','#302e2c');line('M-2.2-16L2.2-10M-2.3-10H2.3',ivory,1)
+ }else{
+ p('M-1.6-18Q-3-21.4.2-21Q1.9-21 2-19.8L0-19.8-1-18Z',kind%2?'#644f3c':'#977e64');
+ if(kind===4)line('M-2.8-19.7H2.8',ink,1)
+ }
+ let arm='M-.85-15.5L'+(elbow-1)+',-12L'+(elbow*1.95+.15)+',-9.7';
+ line(arm,ink,2);line(arm,coat,1.13);pop();pop()
+}
+function people(x,y,X,Y,h,num,sec,offset=0,dh=0){
+ for(let i=0;i<num;i++){
+ const u=fract(t/sec+offset+i/num+.085*rnd(i+26)),phase=t*(5.9+.8*rnd(i))+8*i;
+ let yy=y+(Y-y)*u+(i%2?1.7:-1.7);
+ walker(x+(X-x)*u,yy,h+dh*u,phase,(i+Math.floor(x))%8,X>x?1:-1,fade(u,.095))
+ }
+}
+function bird(x,y,r,phase,alpha=1,dir=1){
+ const lift=(.8*S(phase)-.2)*.72,tip=lift*.93+S(phase-1.4)*.3;
+ stack(x,y,dir*r,r,alpha);
+ c.rotate(-.07+.11*S(phase*.3));
+ for(let side of [-1,1]){
+ stack(0,0,side,1);
+ p('M0 0 Q.34 '+(lift-.24)+' .64 '+(lift-.13)+' Q.9 '+(tip-.04)+' 1.18 '+(tip+.19)+' Q.57 '+(lift-.16)+' .13 .16Z',ivory,ink,.075);
+ line('M.87 '+(tip+.003)+'L1.18 '+(tip+.19),ink,.095);pop()
+ }
+ ell(0,.08,.2,.091,'#ece3cf',ink,.05);pop()
+}
+function flock(x,y,X,Y,size,n=4,secs=14,off=.25){
+ const k=fract(t/secs+off);
+ for(let j=0;j<n;j++){
+ const u=k-j*.028;
+ bird(x+(X-x)*u,y+(Y-y)*u+S(u*8+j*.4)*8+S(j*3.8)*10+j*2,size*(.75+.28*S(j*4)),t*4.8+j*2.3,fade(u,.12)*.92)
+ }
+}
+function ripples(x,y,width,height,count=28,angle=-.34){
+ stack(x,y);c.rotate(angle);
+ for(let i=0;i<count;i++){
+ let life=fract(t*.5+rnd(i)*4),dx=(rnd(i+40)-.5)*width+life*6,dy=(rnd(i+130)-.5)*height;
+ let len=(1.8+rnd(i+233)*9)*S(life*PI);
+ seg(dx,dy,dx+len,dy+.32*S(t+i),i%3?'#ffffffb3':'#537e925f',.3+.47*rnd(i+30))
+ }
+ pop()
+}
+function liner(x,y,z=1,dir=1,alpha=1,tilt=.36){
+ stack(x,y+S(t*2.1)*.72,z*dir,z,alpha);c.transform(1,-tilt,0,1,0,0);
+ for(let i=0;i<14;i++){
+ const v=fract(t*.86+i*.173);
+ stack(37+39*v,(i%2?1:-1)*(4+4*v+rnd(i)*3)+6,1,1,1-v);
+ line('M-14 0q6-1 18 0',i%3?'#fffdf5be':'#6391a477',.84);pop()
+ }
+ p('M-43 3Q-47 8-35 11L33 12Q44 10 42 6L38 4Z','#56758057',null);
+ p('M-45-2Q-45 6-35 9L34 9L42 4V-2Z','#f6ebdc');line('M-42 5 Q-40 8-32 8 H34L41 4','#a2553e',1);
+ p('M-45-2Q-34-10-24-9L41-7L42-2 33 3-29 2Q-40 2-45-2Z','#d5c7ad');
+ p('M-32-6V-12L25-13 35-9V0H-24Z',ivory);
+ p('M-33-12L-22-16H28L35-10-24-9Z','#ede9dd');
+ p('M-32-12L-24-9V-2L-32-6Z','#ded3c2');
+ for(let i=0;i<10;i++){let q=-22+5.6*i;poly([[q,-7.7],[q+3.7,-7.7],[q+3.7,-3],[q,-3]],'#7d9091',ink,.49)}
+ line('M-31-10L-26-8V-5L-31-7ZM-30 0L35 1',ink,.73);
+ for(let i=-14;i<=24;i+=6)seg(i,-10,i+1,-15,'#a99f8d',.49);
+ p('M-9-14V-18H-4V-14Z','#b5513c');seg(-33,-7,-33,-14,ink,.8);
+ line('M-46 2Q-42 12-22 11M-40 10Q-28 15-13 13M16 11L37 11','#fffcf6',1.15);
+ pop()
+}
+function tire(x,y,rad,speed=8){
+ ell(x,y,rad*.84,rad,'#373533',ink,.65);
+ ell(x+.2,y,rad*.53,rad*.6,'#b7aea0',ink,.58);
+ let a=t*speed;
+ seg(x+rad*.38*C(a),y+rad*.42*S(a),x-rad*.38*C(a),y-rad*.42*S(a),ink,.6)
+}
+function car(x,y,size,bus=true,dir=1,alpha=1,grade=.245){
+ stack(x,y,dir*size,size,alpha);c.transform(1,grade,0,1,0,0);
+ const face=bus?'#bd5741':'#555451',light=bus?'#dd8367':'#747472',roof=bus?'#e6a28a':'#8b8982';
+ ell(-1,6,27,5,'#413c332d',null);
+ if(bus){
+ p('M-26 6V-13Q-25-19-19-19H17L26-15V5L17 9H-22Q-26 9-26 6Z',face,ink,.8);
+ p('M-26-12Q-26-19-20-20H16Q24-19 26-14L17-12Q16-16 11-16H-21Q-25-16-26-12Z',roof);
+ p('M17-12L26-14V5L17 9Z',light);
+ for(let i=0;i<7;i++){
+ let a=-23+5.48*i;for(let b of [-13,-1]){
+ poly([[a,b],[a+4.3,b],[a+4.3,b+5],[a,b+5]],i%4?'#cbd3cf':'#a2b3b8',ink,.57);
+ seg(a+.6,b+.5,a+1,b+4.3,ivory,.6);
+ if((i+b)%2){ell(a+2.8,b+2.6,.8,.94,'#675b51',null);seg(a+2.8,b+3.6,a+2.8,b+4.8,'#5b5349',2)}
+ }}
+ p('M-25-6H17L25-9V-6L17-3H-25Z',ivory,'#744837',.45);
+ for(let h of [-12,0])poly([[18,h],[25,h-2],[25,h+3],[18,h+5]],'#a5b7b8',ink,.62);
+ seg(21,-1,21,4,ink,.56);seg(21,-12,21,-8,ink,.56);
+ line('M-25 6H17L25 3',ivory,.63);seg(-17,0,-17,8,ink,.75);seg(9,0,9,8,ink,.75);
+ tire(-18,8,3.6);tire(9,8,3.6);ell(23,5,1,.9,'#ffdf90',ink,.4)
+ }else{
+ p('M-23 7V-2L-18-4Q-16-14-11-14H8Q13-14 16-5L22-3Q24-2 23 5L17 8Z',face,ink,.9);
+ p('M-14-11H6L10-5H-16ZM9-12H12L16-6 13-5Z','#b6bfbc');
+ p('M-14-12L-10-15H9L13-12Z',roof);
+ seg(-4,-12,-4,6,ink,1);seg(5,-5,5,7,ink,.68);seg(-21,5,18,5,'#dbd0be',.7);
+ tire(-14,7,4.4);tire(12,7,4.4);ell(20,0,1.3,1.8,ivory,ink,.74)
+ }
+ pop()
+}
+function hands(x,y,r,ratio,skew,base=.16){
+ stack(x,y);c.transform(ratio,skew,0,1,0,0);
+ ell(0,0,r,r,'#f8f5ed','#6d6459',.7);
+ for(let i=0;i<60;i++){
+ stack();c.rotate(i*T/60);seg(0,-r*.97,0,-r*(i%5?.922:.84),'#34434d',Math.max(.42,r*(i%5?.009:.026)));pop()
+ }
+ if(r>30){
+ c.fillStyle='#304256';c.textAlign='center';c.font=(.192*r)+'px Georgia';
+ for(let [i,v] of ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'].entries()){
+ stack();c.rotate(i*PI/6);c.fillText(v,0,-r*.655);pop()
+ }
+ for(let i=0;i<24;i++){
+ stack();c.rotate(i*T/24);line('M0 0 Q'+r*.15+' '+(-r*.52)+' 0 '+(-r*.61),'#a99980',.48);pop()
+ }
+ ell(0,0,r*.62,r*.62,null,'#655637',.9)
+ }
+ for(let j=0;j<2;j++){
+ stack();c.rotate(j?T*(base+clockTime/36):T*((10+base+clockTime/36)/12));let w=Math.max(.8,r*(j?.021:.032)),l=r*(j?.93:.58);
+ p('M0 '+(-l)+'L'+w*1.62+' '+(-l*.75)+'L'+w+' '+(-l*.6)+'V'+r*.105+'H-'+w+'V'+(-l*.6)+'L-'+w*1.62+' '+(-l*.75)+'Z','#26394b','#14212b',.25);pop()
+ }
+ ell(0,0,Math.max(1.2,r*.047),Math.max(1.2,r*.047),gold,ink,.6);pop()
+}
+const rims=new Map();
+function gearPath(n,spokes){
+ const id=n+'-'+spokes;if(rims.has(id))return rims.get(id);
+ let out=new Path2D();
+ for(let i=0;i<n;i++)for(let [u,r] of [[-.5,.922],[-.3,.926],[-.195,1],[.195,1],[.3,.926],[.5,.922]]){
+ const a=(i+u)*T/n;out.lineTo(r*C(a),r*S(a))
+ }
+ out.closePath();
+ for(let i=0;i<spokes;i++){
+ let a=i*T/spokes,b=a+T/spokes;
+ out.moveTo(.29*C(a+.22),.29*S(a+.22));out.lineTo(.75*C(a+.077),.75*S(a+.077));
+ out.quadraticCurveTo(.82*C(a+.072),.82*S(a+.072),.822*C(a+.16),.822*S(a+.16));
+ out.arc(0,0,.822,a+.16,b-.16);out.quadraticCurveTo(.82*C(b-.072),.82*S(b-.072),.75*C(b-.077),.75*S(b-.077));
+ out.lineTo(.29*C(b-.22),.29*S(b-.22));out.quadraticCurveTo(.18*C((a+b)/2),.18*S((a+b)/2),.29*C(a+.22),.29*S(a+.22));out.closePath()
+ }
+ rims.set(id,out);return out
+}
+function gear(x,y,r,sx,sy,rot,n=36,spokes=6,depth=3,sk=0,stroke=.72){
+ // Parallel projection, stepped tooth side faces and a fixed light source.
+ let path=gearPath(n,spokes);
+ stack(x,y);
+ for(let i=depth;i>=0;i-=1){
+ stack(sy<1?0:i*.72,sy<1?i:i*.2);
+ c.transform(r*sx,r*sk,0,r*sy,0,0);
+ const f=i?grad(-.9,0,.9,0,'#99784d','#d5ad63','#ac8650','#e7c382','#94724a'):grad(-.68,-.7,.66,.73,'#c9a663','#f2d79b','#e1b775','#f6dba1','#cea456');
+ c.rotate(rot);p(path,f,i===0||i===depth?ink:null,stroke/r);
+ if(!i){
+ for(let j=0;j<n;j++){let a=j*T/n;seg(.984*C(a-.9/n),.984*S(a-.9/n),.984*C(a+.9/n),.984*S(a+.9/n),'#fff3cd',1/r)}
+ ell(0,0,.85,.85,null,'#fff5d5',.85/r);
+ ell(0,0,.24,.24,'#d4ae6f',ink,stroke/r);ell(0,0,.212,.212,'#f2d496',ink,stroke/r);
+ for(let j=0;j<4;j++)ell(.168*C(j*PI/2),.168*S(j*PI/2),.024,.024,'#9f907a',ink,stroke/r);
+ ell(0,0,.102,.102,'#918374',ink,stroke/r)
+ }
+ pop()
+ }
+ pop()
+}
+function pend(x,y,len,width,height,angle,key){
+ let a=S(t*PI/1.61)*angle,xx=x+len*S(a),yy=y+len*C(a);
+ seg(x,y,xx,yy,'#483e32',width*.22);seg(x,y,xx,yy,'#debd7b',width*.12);
+ stack(xx,yy);c.rotate(-a-.24);
+ ell(2,0,width,height,'#a8864c',ink,.8);ell(0,0,width,height,grad(-width,0,width,0,'#bc985c','#f6e0a9','#dcc380','#efd391'),ink,.75);
+ ell(0,0,width*.9,height*.93,null,'#fff2bf',.56);pop();
+ if(key)track(key,xx,yy)
+}
+function steam(x,y,h,sz,n=3){
+ for(let i=0;i<n;i++)for(let j=0;j<16;j++){
+ const u=fract(t*.38+i*.37+j*.059),xx=x+(i-n*.5)*sz+(S(u*6+t*1.8+i*2)+.5*u)*sz*.52;
+ stack(xx,y-h*u,1,1,.6*S(u*PI));
+ let a=sz*(.48+u*.72);
+ ell(0,0,a,h*.068,'#fffef9a3',null);
+ if(i%2===0)seg(0,-.2,a*.23,-h*.062,'#96795a61',.62);
+ pop()
+ }
+}
+function butterfly(x,y,r,i){
+ stack(x+27*S(t*1.32+i*4),y+9*C(t*2+i)+3.6*S(t*4),r,r);c.rotate(.3*S(t*3));
+ for(let s of [-1,1]){
+ stack(0,0,s*(.6+.38*S(18*t+i)),1);
+ p('M0 0Q1-5 5-4Q7-2 3 1Q4 4 1.5 3.5L0 2Z',i%2?'#fdf3cf':'#d3965f',ink,.46);ell(3,-2,.65,.72,ink,null);pop()
+ }
+ seg(0,-1,0,2.5,ink,.85);pop()
+}
+function halo(x,y,r=20){glow(x,y,r,'#ffe398af',.68+.23*S(t*3+x)+.08*S(t*13+y))}
+function motes(x,y,w,h,n=24){
+ for(let i=0;i<n;i++){
+ let u=fract(t*.094+rnd(i));
+ stack(x+w*rnd(i+91)+6*S(t+i),y+h*(1-u),1,1,S(u*PI));
+ ell(0,0,.5+rnd(73+i)*.7,.5+rnd(73+i)*.7,'#ffffe9e0','#a9996444',.3);pop()
+ }
+}
+// All positions and path endpoints use the same percentage coordinates as hotspots.
+// Water traffic on the Huangpu. The hull, windows, lifebuoys, flag and foam
+// have separate drawing passes. The photographic plate supplies the foreground.
+function riverFerry(x,y,z,vel=1,tilt=.3,alpha=1){
+ stack(x,y+S(t*1.9)*.85,z*vel,z,alpha);
+ c.transform(1,tilt,0,1,0,0);
+ const dark='#254941',green='#557361',win='#99b0b4',paper='#fffaf0';
+ for(let i=0;i<28;i++){
+  let u=fract(t*.47+i*.43);
+  stack(-39-63*u,(i%2?1:-1)*(5+7*u+rnd(i)*2)+10,1,1,(1-u)*.97);
+  line('M-12 0q5-1 15 0',i%4?'#f7ffff':'#92aaab',.48+rnd(i+10));pop()
+ }
+ ell(0,12,51,6,'#30505a48',null);
+ p('M-52 5 Q-46 15 -37 15 H37 Q51 14 53 4 L43 0 H-42Z',green);
+ p('M-51 4 V7 Q-48 12 -40 12 H39 Q49 12 52 6 V3L41 1H-40Z',paper);
+ p('M-51 5 L-42 0H42L52 4Q50 9 40 9H-37Q-49 9-51 5Z','#d0c3aa');
+ p('M-43 7V-9H38V7Z',paper);
+ p('M38 7V-9L45-12V3L38 7Z','#e7dfcf');
+ for(let i=-40;i<36;i+=6.2){
+  if(i>3&&i<15)continue;
+  p('M'+i+' 4v-7h4.5v7Z',win,ink,.36);seg(i+.9,-2,i+.9,3,paper,.43)
+ }
+ p('M-44-6V-17L26-17V-6Z','#dbd8c9');
+ p('M-43 -16H24V-9H-43Z','#9dadaa');
+ for(let i=-42;i<25;i+=5.8){
+  if(i<3&&i%2<.5){ell(i+2,-13,.8,.92,'#50493e');seg(i+2,-12,i+2,-10,ivory,2)}
+  seg(i,-16,i,-7,ink,1.1);seg(i,-16,i,-7,paper,.55)
+ }
+ p('M-46-17L-38-22H23L32-17L23-16Z',green);
+ p('M20-7V-19L38-19V-7Z',ivory);
+ p('M38-7V-19L46-23V-11Z','#ecdfc4');
+ p('M19-19L27-24H47L39-19Z',green);
+ for(let i=22;i<37;i+=5)poly([[i,-17.5],[i+3.6,-17.5],[i+3.6,-11],[i,-11]],win,ink,.46);
+ p('M39-18L45-21V-16L39-12Z',win);
+ seg(29,-21,29,-31,ink,.6);seg(26,-28,32,-28,ink,.6);ell(29,-31,1,.62,'#c56340');
+ for(let i=-49;i<50;i+=5)seg(i,7,i,2,dark,.4);
+ seg(-50,2,50,2,dark,.6);seg(-45,-10,40,-10,dark,.6);
+ poly([[5,-7],[10,-7],[18,7],[12,7]],'#ddd6c9',ink,.65);
+ for(let i=0;i<6;i++)seg(6+i*1.2,-5+2*i,10+i*1.2,-5+2*i,ink,.6);
+ for(let i of [-37,-12,34]){ell(i,-6,1.8,2,ivory,ink,1.9);ell(i,-6,1.8,2,null,'#db6e3c',1.37)}
+ for(let i of [-32,-14,13,30])ell(i,10,1.35,1.7,null,'#3a3a35',1.02);
+ seg(-43,-9,-43,-27,ink,.7);
+ p('M-43-26 q-3 '+(S(t*6)*2-1)+' -9 0v5 q5 '+(S(t*6)*2-1)+' 9 0Z','#ba4d35',ink,.35);
+ line('M50 10 Q45 18 24 16H-44 M42 16 Q21 19 4 18 M-21 18L-51 17','#fffdfa',1);
+ pop()
+}
+function compassNeedle(x,y,r,ratio){
+ let a=.24*S(1.12*t+.06)+.064*S(2.24*t);
+ stack(x,y);c.scale(1,ratio);
+ if(r>60){
+  c.fillStyle='#853a2b';c.textAlign='center';c.textBaseline='middle';c.font='bold 11px Georgia';
+  for(let [i,v] of ['N','E','S','W'].entries()){
+   c.fillText(v,1.029*r*S(i*PI/2),-1.029*r*C(i*PI/2));c.fillStyle='#453b30'
+  }
+ }
+ c.rotate(a);
+ poly([[-.115*r,0],[0,-r*.93],[.115*r,0],[0,.78*r]],'#58565052',null);
+ poly([[-.09*r,0],[0,-r*.914],[.09*r,0]],'#bb4632','#54281c',.86);
+ poly([[0,0],[0,-r*.89],[.083*r,0]],'#df8b61',null);
+ poly([[-.09*r,0],[0,r*.72],[.09*r,0]],'#394f58',ink,.76);
+ poly([[0,0],[0,r*.71],[.085*r,0]],'#98afb7',null);
+ ell(0,0,r*.118,r*.118,gold,ink,1);ell(0,0,.069*r,.069*r,'#9d7448',ink,.67);pop()
+}
+function sonar(x,y,r,squash){
+ stack(x,y,1,squash);
+ ell(0,0,r,r,'#324f48','#233532',1.3);
+ for(let i=1;i<5;i++)ell(0,0,i*r/4,i*r/4,null,'#a3b788',.48);
+ for(let i=0;i<12;i++)seg(0,0,r*C(i*T/12),r*S(i*T/12),'#a6be994d',.65);
+ let ang=1.65*t-.7;
+ for(let j=0;j<53;j++){
+  let a=ang-j*.017;seg(0,0,r*C(a),r*S(a),'rgba(169,210,132,'+(.34*(1-j/53))+')',1)
+ }
+ seg(0,0,r*C(ang),r*S(ang),'#cfebb0',1.15)
+ for(let [ix,iy] of [[23,16],[-29,-4],[9,-29],[-11,9],[-8,-17]]){
+  stack(ix,iy,1,1,.28+.72*(1-fract((ang-Math.atan2(iy,ix))/T))**3);
+  ell(0,0,1.7,1.7,'#def7a8',null);pop()
+ }
+ pop()
+}
+function bubbles(x,y,X,Y){
+ const grade=(Y-y)/(X-x);
+ for(let i=0;i<92;i++){
+  let u=fract(t*.52+rnd(i*3.5+5)),d=x+rnd(i+5)*(X-x)-u*27,yy=y+(d-x)*grade+4+7*rnd(i)+S(6*u)*1.6;
+  if(d<265||d>773)continue;
+  stack(d,yy,1,1,S(PI*u));c.rotate(grade*.93);
+  line('M-4 1Q0-1 5 0',i%5?'#fffefa':'#7d9daa',.58+rnd(i+13));pop()
+ }
+}
+function lift(x,y,Y){
+ let h=(Y-y)/2-12,q=h*(1+S(t*.86-1.3)),w=6.3;
+ stack(x,y);
+ p('M-6.6 -1 L6.6-4 V90 L-6.6 94Z','#69645c');
+ for(let i=-5;i<=5;i+=2.5)seg(i,-1,i,90,'#d5c6b0',.67);
+ stack(0,q+3);p('M-6 0L5-2 7 0V18L-4 20 -6 18Z','#c3b496');
+ p('M-4 3L5 1V15L-4 17Z','#d8e3dd');seg(.4,2,.4,16,ink,.54);
+ ell(-2,9,1.2,1.4,'#887361',null);seg(-2,11,-2,16,'#af6353',2);
+ ell(3,8,.95,1.25,'#705644',null);seg(3,10,3,14,'#687576',2);
+ p('M-6 0L4-3 7-1 -4 2Z','#f5ead4');pop();pop()
+}
+function brassTrain(x,y,X,Y){
+ let a=Math.atan2(Y-y,X-x),len=Math.hypot(Y-y,X-x),r=len/(.962*1.54),R=.54*r,v=t*.41;
+ for(let [xx,yy,rad,n,rot] of [[x,y,r,50,v+a],[X,Y,R,27,PI+a-v*50/27+PI/27]]){
+  ell(xx,yy,rad*1.034,rad*1.034,'#423b31','#7d6751',1);
+  for(let u of [-.67,-.29,.36,.69]){
+   let l=rad*.79*Math.sqrt(1-u*u);
+   seg(xx+rad*u,yy-l,xx+rad*u,yy+l,'#816d4d',4);
+   seg(xx+rad*u-1.5,yy-l,xx+rad*u-1.5,yy+l,'#ada186',.72)
+  }
+  gear(xx,yy,rad,1,1,rot,n,n>30?8:6,4,0,.91);
+ }
+}
+function gearRim(x,y,r,ratio,speed,n){
+ stack(x,y,ratio,1);ell(0,0,r*.98,r*.98,'#53463a',ink);
+ for(let a of [-.55,.47])seg(a*r,-.81*r,a*r,.81*r,'#8e7a5d',r*.13);
+ gear(0,0,r,1,1,speed*t,n*4,n,2);pop()
+}
+function pendulum(x,y,X,Y){
+ stack(x,y);
+ p('M-35 115 V50 C-35 -4 35 -4 35 50V115Z','#ebdfcf',ink,1);
+ for(let i=0;i<4;i++)seg(-30+i*18,36,-30+i*18,103,'#b09e7c47',.8);
+ line('M-35 60 H35 M-35 90 H35','#a5977375',.9);
+ seg(-32,11,32,11,'#4b4238',4);
+ let a=.108*S(t*3.1);
+ stack(0,3);c.rotate(a);
+ seg(0,-4,0,71,ink,4.5);seg(0,-3,0,71,'#d5ba7e',3);
+ let tone=grad(-27,70,27,76,'#987044','#f6dc9f','#d1ac71','#fae3a9','#a57b49');
+ ell(0,71,26,26,tone,ink,1);ell(0,71,23,23,null,'#f7e3bc',1);ell(0,71,2,2,'#cfb081',ink,.75);
+ seg(0,98,0,104,ink,2);ell(0,101,3,1.7,gold,ink,.6);pop();pop()
+}
+function carp(x,y,z,head,seed,coat){
+ const pale='#f7eed8',scales=coat==='gold'?'#deb467':coat==='cream'?pale:'#d5734f',edge='#765d49';
+ let angle=S(t*5.3+seed),fin=S(t*3.4+seed);
+ stack(x,y,z,z*.84,.94);c.rotate(head);ell(-4,4,31,9,'#65837736',null);
+ stack(-16,0);c.rotate(.32*angle);
+ p('M5 -2 Q-10 -5 -21 -11Q-22 -4 -16 0 Q-22 3 -22 10 Q-16 4 4 2Z',pale,edge,.7);
+ line('M-4 0L-19 7 M-5 0L-18 -7','#d29e7d',.66);
+ pop();
+ for(let sign of [-1,1]){
+  stack(5,sign*6,1,sign);c.rotate(.22*fin);
+  p('M5 0 Q-1 9 -10 10 Q-13 7 -4 -1Z',pale,edge,.6);
+  seg(2,1,-8,7,'#cda789',.9);pop()
+ }
+ const tail=5*angle;
+ let body='M27 -1 Q24 -13 2 -10 Q-12 -8 -24 '+(tail-3)+' L-24 '+(tail+3)+' Q-5 8 2 9 Q23 12 27 1Z';
+ p(body,scales,edge,.7);cut(body);
+ for(let i=0;i<4;i++){
+  ell(20-i*10,i%2?-7:5,5.3,6.9,coat==='cream'?'#d4734f':pale,null);
+  if(i<3)ell(11-i*8,2.4*i-5,2.4,3.8,'#5e5851',null)
+ }
+ line('M-11 0Q1 3 8 0M14 -7Q8 0 14 8','#76564598',.66);pop()
+ for(let sign of [-1,1])ell(21,sign*5,1.4,1.4,ink,pale,.44);
+ seg(26,0,27,0,edge,.85);pop()
+}
+function swim(a,x,y,X,Y,u,hold){
+ let angle=u*T,dx=(X-x)/2,dy=(Y-y)/2,l=Math.hypot(dx,dy),r=10*a.size+4;
+ let xx=(x+X)/2+dx*C(angle)-r*dy/l*S(angle),yy=(y+Y)/2+dy*C(angle)+r*dx/l*S(angle);
+ let head=Math.atan2(-dy*S(angle)+r*dx/l*C(angle),-dx*S(angle)-r*dy/l*C(angle));
+ if(hold&&a.id){const h=spot(a.id);xx=h.x*8.1;yy=h.y*4.56;head=-.23}
+ carp(xx,yy,a.size,head,a.phase*9,a.colour);
+ if(a.id)track(a.id,xx,yy)
+}
+function simmer(x,y){
+ for(let i=0;i<8;i++){
+  let u=fract(t*.35+i*.36);
+  stack(x-48+rnd(i)*93,y-15+rnd(i+7)*25,1,1,1-u);
+  ell(0,0,7*u,3.5*u,null,'#fff8e7',.8);
+  pop()
+ }
+}
+
+// Shanghai's shop signs are typeset separately from the ink plates.
+function signText(label,x,y,sz,step,color,lit=0){
+ stack(x,y);c.textAlign='center';c.textBaseline='middle';
+ c.font='600 '+sz+'px "Songti SC","STSong","Noto Serif CJK SC",serif';
+ for(const [i,ch] of Array.from(label).entries()){
+  let f=lit?(.49+.49*(.5+.5*Math.cos(t*1.73-i*.65))):1;
+  c.globalAlpha=f;c.shadowBlur=lit*7;c.shadowColor=color;c.fillStyle=color;c.fillText(ch,0,step*i)
+ }
+ pop()
+}
+function shoppingSigns(){
+ stack(739.65,413.3);
+ c.transform(1,-.195,.035,1,0,0);
+ c.font='bold 11.7px "Songti SC","STSong",serif';c.textAlign='center';c.textBaseline='middle';
+ c.fillStyle='#fff2c1';c.shadowColor='#542826';c.shadowBlur=1.5;
+ Array.from('南京路步行街').forEach((ch,i)=>c.fillText(ch,(i-2.5)*12.9,-1.2));pop()
+ for(let [q,x,y,z,step] of [
+  ['百货',296.6,226,7.9,12],['绸缎',438.2,211,9.2,15],['钟表',504,193,9.3,15],
+  ['真老大房',585,185,7.3,9.4],['茶',644,192,6.7,9],['百货',690.2,159,7.5,11.3],['书店',759,157,7.3,12]
+ ])signText(q,x,y,z,step,'#f4deb1');
+}
+function sightseeingCar(x,y,z,a,alpha){
+ stack(x,y, z,z,alpha);c.transform(1,a,0,1,0,0);
+ const red='#ab4434',high='#c35c45',rubber='#403930',cream='#ffefd1',bronze='#bd9259',brass='#d7b47a';
+ ell(-1,19,55,4,'#4b392a39',null);
+ stack(0,.22*S(6*t));
+ p('M-49 12L-46 16H47L57 10V6H-46Z','#423b33');
+ p('M-51 -3L-39 -10H42L56 -4V6L46 11H-49Z','#a07b55');
+ // Far side, glazing and short posts.
+ p('M-43-6V-25H47L53-10 46-4H-42Z','#e0e0cb');
+ p('M-42-6V-22H46L48-9 39-5Z','#cad0c9');
+ for(let j of [-41,-22,-5,12,26,44])seg(j,-23,j,-5,'#907559',1.15);
+ for(let j of [-40,-20,-2,14,30]){
+  stack(j,0);
+  p('M-3-9H9V1H-2Z','#bf8a58',ink,.58);
+  p('M-3 -9L2-12H13L9-9Z','#edcea0',ink,.45);
+  p('M-2-1H12L8 3H-3Z','#d1a66f',ink,.53);
+  for(let i=0;i<2;i++)seg(-2,-6+i*2,8,-6+i*2,'#775a43',.45);
+  pop()
+ }
+ for(let [j,h,col] of [[-34,1,'#819494'],[-27,2,'#d1b377'],[-16,3,'#926e56'],[6,1,'#826457'],[34,0,'#e0d5ba']]){
+  stack(j,-1+h+S(t*3+j)*.23);
+  p('M-3 0L-4-9Q-4-12 -.5-12Q2-12 2-9V-5L5-3 6 0Z',col,ink,.56);
+  ell(-.7,-14,2.7,3.3,'#edcca9',ink,.55);
+  p('M-3-13Q-6-18-1-18Q2-18 2-16L-.5-16-2-13Z','#584a3a',ink,.41);
+  if(j==34){p('M-4-16H4L3-17-3-19Z','#53555a',ink,.46);seg(1,-8,8,-6,ink,1.25)}
+  else seg(-2,-10,2,-5,ink,.8);
+  pop()
+ }
+ p('M-51 0H-12V11H-51Z',red);
+ p('M24-1H45L56-4 57 7 45 12H24Z',red);
+ p('M46-1L56-5 57 7 46 12Z',high);
+ p('M-12 2H24V12H-12Z','#b08559');
+ for(let i=0;i<3;i++)seg(-12,4+i*3,23,4+i*3,'#f0d8ad',1.65);
+ for(let j of [-48,-31,-12,5,24,44]){
+  seg(j,-23,j,j<-12?1:12,ink,1.9);seg(j,-23,j,j<-12?1:12,brass,1.06);
+  seg(j,-20,j+3,-23,ink,.57);seg(j,-20,j-3,-23,ink,.57)
+ }
+ p('M45-20L52-23L56-6 46-2Z','#b9c7c7',ink,.87);
+ line('M48-18L53-14 M49-15L52-12','#fafff7',.87);
+ // Smooth enamel panels with gold beading.
+ for(let [j,w] of [[-49,36],[25,18]])p('M'+j+' 1h'+w+'v8h-'+w+'Z',null,'#ebc586',.55);
+ p('M-52 10H45L58 6V9L45 14H-52Z',bronze);
+ line('M-51 10H45L58 6','#ffe3ba',.9);
+ for(let j of [-32,35]){
+  tire(j,13,6.1,7);ell(j,13,2.5,3,brass,ink,.7);
+  for(let k=0;k<4;k++)ell(j+1.7*C(k*PI/2+t*5),13+2*S(k*PI/2+t*5),.42,.42,ink,null);
+  line('M'+(j-7)+' 12q1-13 14 0',ink,.75)
+ }
+ p('M-53-22Q-52-31-39-31H42Q55-30 56-24L45-20H-52Z',cream,ink,.85);
+ for(let j=-41;j<41;j+=16)line('M'+j+'-30 q-5 1 -5 9','#b89971',.52);
+ line('M-52-21H45L56-24',red,1.35);
+ line('M-52-19H45L55-22',bronze,.55);
+ ell(53,1,2.05,3.1,'#ffeeb9',ink,.88);
+ ell(52.5,.9,.95,1.6,'#fffef2',null);pop();pop()
+}
+function carBell(){
+ signText('真老大房',775,34,14,18,'#f7d598');signText('南京路',314,52,11.5,18,'#f7d598');
+ // Fixed bell with hanging striker swinging beneath it.
+ let a=.37*S(6.4*t)*(.35+.65*Math.pow(.5+.5*C(2.7*t),3));
+ stack(694,251);c.rotate(a);
+ seg(0,0,0,17,'#503724',1.36);seg(.13,0,.13,16,'#f6ca74',.71);
+ ell(0,17,1.35,2.27,'#d8aa64',ink,.71);pop();
+ glow(690+3*C(t*3.4),243,6,'#fff2adab',.45+.29*C(6*t))
+}
+function afterDark(){
+ signText('南京路',694,75,13.65,20,'#ffe3a2',1);
+ signText('百货',601,171,10,19,'#f1ffff',1);
+ signText('茶',566,219,7,8,'#ffe0b2',1);
+ let phase=fract(t/6.7);
+ // Chasing little reflection lights on the vertical sign rails.
+ for(let [x,y,len] of [[680,59,70],[707,60,70],[592,151,61],[610,150,65],[560,209,31],[572,208,32]]){
+  let u=fract(t/3+x*.005);
+  glow(x,y+u*len,9,'#ffda86ff',fade(u,.11));
+  ell(x,y+u*len,.81,1.36,'#ffffdf',null)
+ }
+ for(let [x,y,r] of [[567,217,29],[694,87,49],[603,170,24],[508,226,22],[554,259,12]]){
+  glow(x,y,r,'#ffe3af94',.6+.36*S(t*2+x));
+ }
+ const flash=Math.exp(-Math.pow((phase-.54)/.016,2));
+ if(flash>.004){glow(697,310,30,'#f6fcffff',flash);glow(697,310,9,'#ffffffff',flash)}
+ for(let [x,y] of [[391,371],[548,399],[537,345],[476,344],[369,396],[613,424]]){
+  let u=fract(t/3+x);seg(x,y,x+5*S(t*.68),y+.2,'#fff4c1a4',.55+.3*S(u*6.28))
+ }
+}
+
+function arrivals(still=false){
+ const savedTime=t;if(mode!=='explore'||selected||q)t=0;
+ const hold=still||mode!=='explore'||selected||q||!run;
+ for(const a of P[scene].motion){
+  const [u,v]=a.at,[du,dv]=a.end||a.at,x=u*8.1,y=v*4.56,X=du*8.1,Y=dv*4.56;
+  const size=a.size||1,n=a.count||3,dir=X<x?-1:1;
+  let phase=fract(t/(a.seconds||10)+(a.phase??.28));
+  let ox=x+(X-x)*phase,oy=y+(Y-y)*phase,opacity=fade(phase,.09);
+  if(a.id&&hold){const s=spot(a.id);ox=s.x*8.1;oy=s.y*4.56;opacity=1}
+  const slope=(Y-y)/Math.max(Math.abs(X-x),1);
+  stack();
+  if(a.clip){let mask=new Path2D();for(const [px,py] of a.clip)mask.lineTo(px*8.1,py*4.56);mask.closePath();c.clip(mask)}
+  switch(a.type){
+   case 'signage':shoppingSigns();break;
+   case 'tramcar':sightseeingCar(ox,oy,size,slope,opacity);break;
+   case 'trolleybell':carBell();break;
+   case 'neonlights':afterDark();break;
+   case 'people':people(x,y,X,Y,15*size,n,a.seconds||11,a.phase||.2);break;
+   case 'birds':flock(x,y,X,Y,7*size,n,a.seconds||12,a.phase??.35);break;
+   case 'ripples':ripples((x+X)/2,(y+Y)/2,Math.abs(X-x),Math.abs(Y-y),a.count||46,a.tilt??-.22);break;
+   case 'boat':
+    if(a.style==='shanghai'){
+     let q=hold?.535:phase;
+     // A second sailing enters behind the tower before the first leaves the sheet.
+     let boatAt=f=>{
+      let xx=462+378*f,yy=264+135*f;
+      let z=.69+f*.66;
+      riverFerry(xx,yy,z,1,.225,clip01(f*12));
+      return [xx,yy]
+     };
+     
+     if(!hold&&q<.145)boatAt(q+1);
+     [ox,oy]=boatAt(q);opacity=1;
+     if(!hold&&(q<.064||q>.915)){opacity=q<.064?clip01((q-.046)/.018):clip01((.978-q)/.063)}
+     if(hold){ox=spot(a.id).x*8.1;oy=spot(a.id).y*4.56}
+    }else liner(ox,oy,.74*size,-dir,opacity,slope);
+    break;
+   case 'needle':compassNeedle(x,y,size,a.ratio);break;
+   case 'sweep':sonar(x,y,size,a.ratio);break;
+   case 'wake':bubbles(x,y,X,Y);break;
+   case 'elevator':lift(x,y,Y);break;
+   case 'train':brassTrain(x,y,X,Y);break;
+   case 'spokes':gearRim(x,y,size,a.ratio,a.speed,n);break;
+   case 'swing':pendulum(x,y,X,Y);break;
+   case 'koi':swim(a,x,y,X,Y,phase,hold);break;
+   case 'simmer':simmer(x,y);break;
+   case 'car':case 'bus':car(ox,oy,.85*size,a.type==='bus',dir,opacity,slope);break;
+   case 'steam':steam(x,y,56*size,7*size,n);break;
+   case 'light':halo(x,y,22*size);break;
+   case 'motes':motes(x,y,X-x,Y-y,a.count||22);break;
+   case 'clock':hands(x,y,19*size,a.ratio||1,a.tilt||0);break;
+   case 'butterfly':butterfly(x,y,size,n);break;
+   case 'gear':{
+    let r=30*size;
+    if(a.back)ell(x,y,r*(a.ratio||1)*1.03,r*1.02,a.back,null);
+    gear(x,y,r,a.ratio||1,1,t*(a.speed??.42)+(a.phase||0)*T,a.count||32,6,Math.round(size*2),a.tilt||0);break
+   }
+   case 'pendulum':pend(x,y,Math.abs(Y-y),size*8,size*11,.145,a.id);break;
+   case 'fountain':{
+    for(let j=0;j<32;j++){
+     let q=fract(t*.87+rnd(j)),d=(j%2?1:-1)*size;
+     let l=18+12*rnd(j+19),x1=x+d*q*l,y1=y+size*(q*12-86*q*(1-q));
+     seg(x1,y1,x1+d*.69,y1+size*(q-.42)*4,'#faffffee',1.25*size)
+    }break
+   }
+   case 'foreground':c.drawImage(im,0,0,810,456);break;
+  }
+  if(a.id&&['car','bus','boat','tramcar'].includes(a.type))track(a.id,ox,oy,opacity);
+  pop()
+ }
+ t=savedTime;
+}
+
+function paint(){
+ if(!cv||scene!==current||!im?.naturalWidth||!im.complete)return;
+ if(!thumbnails[scene]&&['home','cabin','compass','pearl','pond','lotus','clock','gears','nanjing','lights','trolley'].includes(scene)){
+    c.save();c.drawImage(im,0,0,810,456);arrivals(true);c.restore();
+    thumbnails[scene]=cv.toDataURL('image/webp',.85);side()
+   }
+   c.clearRect(0,0,810,456);c.save();arrivals();c.restore()
+}
+function loop(now){
+ if(!run||!cv)return;
+ raf=requestAnimationFrame(loop);
+ let dt=now-last;if(dt<1000/32||document.hidden)return;
+ last=now;
+ if(menu||mode!=='explore'||selected||q)return;
+ if(now<delay)return;
+ t+=Math.min(dt,90)*.001;clockTime+=Math.min(dt,90)*.001;paint()
+}
+function clear(){
+ cancelAnimationFrame(raf);cv?.remove();cv=null;im=null;c=null;t=0;levers={};targets={};scene='';delay=0
+}
+function mount(k){
+ clear();scene=k;
+ if(!I[k]||!P[k].motion?.length)return;
+ im=$('drawing').querySelector('img');
+ cv=document.createElement('canvas');cv.width=1620;cv.height=912;cv.className='moving';cv.setAttribute('aria-hidden','true');$('drawing').append(cv);
+ c=cv.getContext('2d');c.scale(2,2);c.lineCap='round';c.lineJoin='round';bind();
+ last=performance.now();if(im.complete)paint();else im.addEventListener("load",paint,{once:true});if(run)raf=requestAnimationFrame(loop)
+}
+function sync(){
+ if(!cv||scene!==current)return;
+ bind();paint()
+}
+function toggle(){
+ run=!run;
+ document.documentElement.classList.toggle('calm',!run);pins();mount(current);header()
+}
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.area'))delay=performance.now()+340},true);
+document.addEventListener('visibilitychange',()=>{last=performance.now()});
+return {mount,sync,toggle,get active(){return run},at:id=>mode!=='explore'||selected?null:levers[id],get time(){return t}}
+})();
+
+// A shared point in the two views guides the camera. Keep the browser chrome still.
+Object.assign(art,{
+ journey:'<circle cx="12" cy="12" r="9.2"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/>',
+ pause:'<circle cx="12" cy="12" r="9.2"/><path d="M10 8v8m4-8v8" stroke-width="2.3"/>',
+ motion:'<path d="M2 9q2-6 5 0t5 0q2-6 5 0t5 0M2 16q2-6 5 0t5 0q2-6 5 0t5 0"/>',
+ still:'<path d="M3 4l18 16M3 14q2-6 5 0t5 0m-1-6q2-6 5 0t5 0"/>'
+});
+let tourAudio;let flying=[],tourOn=false,tourTimer,tourCue,tourStep=0;
+const guidePath=route.map((src,i)=>[src,spots[src].find(s=>s.to===route[i+1])?.id||'@home']);
+function tourBtn(){
+ return btn('tour','<span>'+(tourOn?'停止漫游':'自动漫游')+'</span>',tourOn?'pause':'journey',tourOn?'停止漫游':'自动漫游',tourOn?'tour going':'tour')
+}
+function endTour(){
+ if(!tourOn)return;
+ tourOn=false;clearTimeout(tourAudio);if(played?.startsWith("f"))stop();clearTimeout(tourTimer);clearTimeout(tourCue);$('paper').classList.remove('touring');
+ $$('.cue').forEach(a=>a.classList.remove('cue'));let n=document.querySelector('#tools .tour');if(n)n.outerHTML=tourBtn()
+}
+function runTour(){
+ if(!tourOn)return;
+ const [source,key]=guidePath[tourStep],dest=guidePath[(tourStep+1)%guidePath.length][0];
+ if(current!==source){endTour();return}
+ $('paper').classList.add('touring');
+ const wait=tourStep?4100:3125;
+ if(tourStep===0)play('f'+source);
+ else tourAudio=setTimeout(()=>{if(tourOn&&current===source&& !document.hidden)play('f'+source)},700);
+ tourCue=setTimeout(()=>{
+ if(!tourOn)return;
+ let el=key==='@home'?document.querySelector('[data-action=home]'):document.querySelector('#pins .area[data-id="'+key+'"]');
+ el?.classList.add('cue')
+ },wait-950);
+ tourTimer=setTimeout(()=>{
+ if(!tourOn)return;
+ if(document.hidden){runTour();return}
+ $$('.cue').forEach(a=>a.classList.remove('cue'));
+ const s=spot(key);
+ tourStep=(tourStep+1)%guidePath.length;
+ if(!tourStep){endTour();switchTo('home',true);return}
+ switchTo(dest,true,Motion.at(key)||(s?[s.x,s.y]:undefined));
+ runTour()
+ },wait)
+}
+function toggleTour(){
+ if(tourOn){endTour();return}
+
+ if(live||creating){toast("请先关闭实时探索");return}
+ closeMenu();resetMode();if(!Motion.active)Motion.toggle();
+ tourStep=guidePath.findIndex(a=>a[0]===current);if(tourStep<0){tourStep=0;switchTo('home')}
+ tourOn=true;header();runTour()
+}
+document.addEventListener('pointerdown',e=>{if(tourOn&&!e.target.closest('[data-action=tour]'))endTour()},true);
+document.addEventListener('keydown',e=>{if(!tourOn)return;endTour();if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault()}},true);
+function settle(){
+ for(let a of flying)a.cancel();flying=[];$('flight')?.remove()
+}
+function takeOff(k,forward,origin){
+ settle();
+ if(k===current||!Motion.active)return;
+ const from=current,r=$('drawing').getBoundingClientRect();
+ if(!r.width)return;
+ const last=document.createElement('div');last.id='flight';last.inert=true;last.setAttribute('aria-hidden','true');
+ const panel=$('drawing').cloneNode(true);
+ panel.removeAttribute('id');panel.className='prior';
+ let before=$('drawing').querySelector('canvas'),after=panel.querySelector('canvas');
+ if(before&&after)after.getContext('2d').drawImage(before,0,0);
+ last.append(panel);
+ let frame=$('illustration').getBoundingClientRect();
+ last.style.cssText='position:absolute;pointer-events:none;inset:0;overflow:hidden;z-index:1';
+ panel.style.cssText='position:absolute;left:'+(r.left-frame.left)+'px;top:0;width:'+r.width+'px;height:'+r.height+'px';
+ $('illustration').appendChild(last);
+ if(!origin){let s=spots[from].find(a=>a.to===k);origin=s?(Motion.at(s.id)||[s.x,s.y]):[67,48]}
+ let point=P[k].focus||[67,51];
+ const back=spots[k].find(a=>a.to===from);
+ const reverse=!forward||k==='home';
+ if(reverse&&back)point=[back.x,back.y];
+
+ const dx=(point[0]-origin[0])*r.width/100,dy=(point[1]-origin[1])*r.height/100;
+ function play(n,frames,ms=1060,delay=0){
+ let fx=n.animate(frames,{duration:ms,delay,fill:'both',easing:'linear'});flying.push(fx);return fx
+ }
+ const v=reverse?.75:2.0,end=reverse?.59:2.9,shift=(x,y,a)=>'translate3d('+x+'px,'+y+'px,0) scale('+a+')';
+ const anchor=origin[0]+'% '+origin[1]+'%';
+ panel.style.transformOrigin=anchor;
+ const incoming=$('drawing');
+ const len=reverse?860:1080;
+ // New plate is revealed from the point of entry. Spatially match both views mid-flight.
+ const rising=reverse?1.38:1.12;
+ return ()=>{
+ incoming.style.transformOrigin=point[0]+'% '+point[1]+'%';
+
+ const cx=(point[0]*r.width/100+r.left-frame.left)/frame.width*100;
+ const cy=point[1];
+ let wipe=play(last,[{opacity:1},{offset:.33,opacity:1},{offset:.55,opacity:.985},{offset:.73,opacity:0},{opacity:0}],len);
+ // Reveal the new picture from the point selected, moving across the paper.
+
+ const mask='radial-gradient(ellipse 105% 136% at '+cx+'% '+cy+'%, transparent var(--inner), #000 var(--outer))';
+ last.style.maskImage=mask;last.style.webkitMaskImage=mask;
+ play(last,[{'--inner':'0%','--outer':'0%',offset:0},{'--inner':'0%','--outer':'0%',offset:.31},{'--inner':'13%','--outer':'37%',offset:.46},{'--inner':'55%','--outer':'89%',offset:.63},{'--inner':'110%','--outer':'130%',offset:.84},{'--inner':'110%','--outer':'130%',offset:1}],len);
+ play(panel,[
+ {transform:shift(0,0,1),easing:'cubic-bezier(.46,0,.82,.35)'},
+ {offset:.43,transform:shift(dx*.80,dy*.80,v),easing:'cubic-bezier(.06,.42,.25,1)'},
+ {transform:shift(dx,dy,end)}],len);
+ play(incoming,[
+ {transform:shift(-dx*.17,-dy*.17,rising),offset:0},
+ {transform:shift(-dx*.17,-dy*.17,rising),offset:.33,easing:'cubic-bezier(.22,.64,.28,1)'},
+ {transform:'none'}],len);
+ play($('pins'),[{opacity:0},{opacity:0,offset:.64},{opacity:1}],len);
+ play($('wires'),[{opacity:0},{opacity:0,offset:.58},{opacity:1}],len);
+ for(let [i,n] of [$('title'),...$('side').children].entries()){
+ play(n,[{opacity:0,transform:'translateY(5px)',clipPath:'inset(0 100% 0 0)'},{opacity:.8,offset:.58,clipPath:'inset(0 13% 0 0)'},{opacity:1,transform:'none',clipPath:'inset(0 0% 0 0)'}],440,320+i*62)
+ }
+ wipe.onfinish=()=>{if($('flight')===last)settle()}
+ }
+}
+
+
+let liveReady=false,live=false,creating=false;const mem=new Map();
+function toggleLive(){}
+async function makeNext(){}
+
+
+
+function closeMenu(){menu='';$('popup').hidden=true;$('search').value='';$('omnibox').classList.remove('typing');$('search').blur()}
+function openMenu(type='index'){
+ menu=type;$('popup').hidden=false;
+ $('popup').innerHTML=`<div class="menu"><div id="menuHead"></div><div id="results"></div></div>`;
+ $('menuHead').innerHTML=`<h2>${type==='sources'?'About this atlas':M.en}</h2>${type==='index'?['all','words','saved'].map((a,i)=>btn('tab:'+a,['地点','词汇','收藏 '+saved.size][i],'','',bookTab===a?'tab sel':'tab')).join(''):''}${iconBtn('close','cross','关闭')}`;
+ if(type==='index')showResults();
+ if(type==='sources'){
+ let narrated=Object.keys(A).length===2*(Object.keys(P).length+Object.keys(W).length);
+ $('results').innerHTML=`<div class="sources"><p>${M.zh} · ${M.level}。点图进下一层，点词听读音和例句。自动漫游中可随时点图接手。波纹按钮控制画面动作。</p><p>图鉴有 ${Object.keys(P).length} 个预绘场景，${Object.keys(W).length} 个英文词或短语。建筑内部、时间和路线是教学示意。插图与动作经过简化。听音练习时物体停在固定位置。字体 Fraunces 采用 SIL OFL 授权。</p><p>${narrated?'已内置英文音频。':'未内置的英文音频使用设备朗读，声音和可用性取决于浏览器。'}${M.credits||''}</p><h2>Sources</h2>${M.sources.map(([name,url])=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ↗</a>`).join('')}</div>`
+ }
+}
+function owner(id){return spot(id)?current:Object.keys(spots).find(k=>spots[k].some(a=>a.id===id))}
+function showResults(){
+ let query=$('search').value.toLowerCase().trim(),result='';
+ if(query||bookTab==='all')for(let [k,p] of Object.entries(P)){
+ if(query&&!(p.en+' '+p.zh+' '+(p.aliases||'')).toLowerCase().includes(query))continue;
+ result+=btn('dest:'+k,`<span class="stamp" style="background-image:url('${I[k]}')"></span><span>${p.en}<small>${p.zh}</small></span>${ic('right')}`,'','','item')
+ }
+ if(query||bookTab!=='all')for(let [k,w] of Object.entries(W)){
+ if(!owner(k)||(!query&&bookTab==='saved'&&!saved.has(k)))continue;
+ if(query&&!(w.en+w.zh).toLowerCase().includes(query))continue;
+ result+=btn('find:'+k,`<span>${w.en}<small>${w.zh} · ${P[owner(k)].zh}</small></span>${saved.has(k)?ic('star'):ic('next')}`,'','','item')
+ }
+ $('results').innerHTML=result||`<p class="empty">${!query&&bookTab==='saved'?'点单词旁的星星，把它留在这里。':'换个地点或物品名称试试。'}</p>`
+}
+function startQuiz(){
+ stop();closeMenu();selected='';mode='quiz';
+ let list=spots[current].filter(s=>s.quiz!==false).map(s=>s.id);
+ let shuffle=list.map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).slice(0,3);
+ q={list,order:shuffle,i:0,key:shuffle[0],bad:'',hit:'',hint:false,score:0,miss:false};render();play('w'+q.key);
+}
+function quizPanel(){
+ let w=W[q.key];if(q.done)return `<div class="practice"><h2>Well done!</h2><h3>${q.score} / ${q.order.length}</h3><p>第一次就找对了 ${q.score} 个。</p>${q.order.map(k=>btn('play:w'+k,W[k].en+' · '+W[k].zh,'audio','','exampleAudio')).join('')}${btn('retry','再听一次','ears','','listen')}${btn('exit','继续探索','prev','','backlink')}</div>`;
+ return `<div class="practice"><h2>Listen &amp; find ${iconBtn('exit','cross','退出听音找物')}</h2><div class="step">${q.i+1} / ${q.order.length}</div>${btn('play:w'+q.key,'再听一次','audio','','repeat')}<p>${q.hit?'找到了！':q.bad?'再试试，听听这个词。':'听一听，再点画里的物品。'}</p>
+ ${q.hit?`<h3>${w.en}</h3><p>${w.zh}</p><p>${w.ex}</p>${btn('nextq',q.i===q.order.length-1?'看看结果':'下一题','arrow','','listen')}`:btn('hint',q.hint?w.zh:'给我一个提示','eye','','hint')}
+ </div>`
+}
+function answer(id){
+ if(!q||q.done||q.hit)return;
+ if(id===q.key){q.hit=id;q.bad='';if(!q.miss&&!q.hint)q.score++;seen.add(id);persist();play('s'+id)}
+ else {q.bad=id;q.miss=true;play('w'+q.key)}
+ side();pins()
+}
+function resetMode(){q=null;mode='explore';selected='';stop();render()}
+function matchAt(x,y,filter=false){
+ let best,dist=Infinity;
+ for(let s of spots[current]){
+ if(filter&&q&&!q.list.includes(s.id))continue;
+ let score=Math.hypot((s.x-x)/(2+s.rx*.38),(s.y-y)/(3+s.ry*.38));
+ if(score<dist){best=s;dist=score}
+ }
+ return best
+}
+function act(a,n){
+ let [cmd,id]=a.split(':'),s=n?.dataset?.id?spot(n.dataset.id):null;
+ if(cmd==='live'){toggleLive();return}
+ if(cmd==='tour'){toggleTour();return}
+ if(cmd==='motion'){endTour();Motion.toggle();return}
+ if(cmd==='step'){pos=+id;switchTo(trail[pos],false);return}
+ if(cmd==='history'){openMenu('history');$('menuHead').querySelector('h2').textContent='Your journey';$('results').innerHTML=trail.map((k,i)=>btn('step:'+i,(i+1)+'. '+short(k)+' · '+P[k].zh,i===pos?'check':'','','item')).join('');return}
+
+ if(cmd==='play'){play(id);return}
+ if(cmd==='close'){closeMenu();return}
+ if(cmd==='tab'){bookTab=id;$('search').value='';openMenu();return}
+ if(cmd==='dest'){if(id==='trolley'&&current==='nanjing')ringBell();switchTo(id,true,s?Motion.at(s.id)||[s.x,s.y]:undefined);return}
+ if(cmd==='find'){let k=owner(id);switchTo(k);mode='word';word(id);return}
+ if(cmd==='home'){switchTo('home');return}
+ if(cmd==='back'){if(selected){act('clear');return}if(mode!=='explore'){resetMode();return}if(pos>0)switchTo(trail[--pos],false);return}
+ if(cmd==='forward'){if(pos<trail.length-1)switchTo(trail[++pos],false);return}
+ if(cmd==='word'){word(id);return}
+ if(cmd==='clear'){selected='';stop();render();return}
+ if(cmd==='vocab'){stop();closeMenu();q=null;selected='';mode=mode==='word'?'explore':'word';render();return}
+ if(cmd==='wordnext'||cmd==='wordprev'){let l=currentWords();word(l[(l.indexOf(selected)+(cmd==='wordnext'?1:-1)+l.length)%l.length]);return}
+ if(cmd==='save'){if(saved.has(id))saved.delete(id);else saved.add(id);persist();side();toast(saved.has(id)?'已加入收藏':'已移出收藏');return}
+ if(cmd==='full'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast('当前窗口不支持全屏'));else document.body.classList.toggle('fit');return}
+ if(cmd==='sources'){openMenu('sources');return}
+ if(cmd==='quiz'){if(q){resetMode();return}startQuiz();if(mini())window.scrollTo(0,0);return}
+ if(cmd==='exit'){resetMode();return}
+ if(cmd==='retry'){startQuiz();return}
+ if(cmd==='ans'){answer(id);return}
+ if(cmd==='hint'){q.hint=true;side();pins();play('w'+q.key);return}
+ if(cmd==='nextq'){q.i++;if(q.i===q.order.length){q.done=true;side();return}Object.assign(q,{bad:'',hit:'',key:q.order[q.i],hint:false,miss:false});side();pins();play('w'+q.key);return}
+}
+function travel(s){if(!s)return;if(q)answer(s.id);else if(mode==='word'||selected)word(s.id);else if(s.to)switchTo(s.to,true,[s.x,s.y]);else word(s.id)}
+document.addEventListener('click',e=>{
+ const t=e.target,n=t.closest('[data-action]');
+ if(live&&!menu&&!q&&mode==='explore'&&!selected&&t.closest('#illustration')){
+   const r=$('drawing').getBoundingClientRect(),s=n?.dataset?.id?spot(n.dataset.id):null;
+   makeNext(s?.x??(e.clientX-r.left)*100/r.width,s?.y??(e.clientY-r.top)*100/r.height,s?W[s.id].en:'');return
+ }
+ if(n){act(n.dataset.action,n);return}
+ if(t.closest('#go')){if(menu==='index'&&$('search').value.trim())$('results').querySelector('button')?.click();else{bookTab='all';$('search').focus();openMenu()}return}
+ if(t.closest('#search'))return;
+ if(menu){if(!t.closest('.menu'))closeMenu();return}
+ if(!t.closest('#illustration'))return;
+ let r=$('drawing').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;
+ let s=matchAt(x,y,true);
+ if(q){if(Math.hypot((x-s.x)/Math.max(s.rx,3),(y-s.y)/Math.max(s.ry,4))<1.35)answer(s.id);else toast('点图上的圆点试试');return}
+ if(x>28&&s&&Math.hypot((x-s.x)/(s.rx+1.3),(y-s.y)/(s.ry+2))<1.28&&!Motion.at(s.id))travel(s)
+});
+$('search').onfocus=()=>{bookTab='all';$('omnibox').classList.add('typing');openMenu()};
+$('search').oninput=()=>{if(menu!=='index')openMenu();showResults()};
+document.addEventListener('fullscreenchange',header);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(menu)closeMenu();else if(selected)act('clear');else if(mode!=='explore')resetMode();else act('back');return}
+ if(document.activeElement===$('search')){if(e.key==='Enter')$('results').querySelector('button')?.click();return}
+ if(e.metaKey||e.ctrlKey||e.altKey||menu)return;
+ if(e.key==='/'){e.preventDefault();$('search').focus()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){let right=e.key==='ArrowRight';act(selected?(right?'wordnext':'wordprev'):(right?'forward':'back'))}
+});
+document.addEventListener('pointerover',e=>{
+ let n=e.target.closest('[data-id],.wrow');if(!n||q||mini())return;
+ let key=n.dataset.id||n.dataset.action.split(':')[1];$$('[data-id="'+key+'"],[data-link="'+key+'"]').forEach(v=>v.classList.add('lit'))
+});
+document.addEventListener('pointerout',e=>{if(e.target.closest('[data-id],.wrow'))$$('.lit').forEach(v=>v.classList.remove('lit'))});
+function readDestination(){
+ let fragment=location.hash.slice(1);
+ return Object.keys(P).includes(fragment)?fragment:'home';
+}
+current=readDestination();
+if(current!=='home'){trail.push(current);pos=1}
+switchTo(current,false);
+window.addEventListener('hashchange',()=>{endTour();switchTo(readDestination())});
+
+
+</script><!--Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--></body></html>
